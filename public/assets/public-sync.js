@@ -43,23 +43,79 @@
       return id.replace(/[^\w-]/g, '');
     } catch { return ''; }
   }
+  function googleDriveEmbedUrl(url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.hostname !== 'drive.google.com') return '';
+      const match = parsed.pathname.match(/\/file\/d\/([^/]+)/);
+      if (match) return `https://drive.google.com/file/d/${encodeURIComponent(match[1])}/preview`;
+      const id = parsed.searchParams.get('id');
+      return id ? `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` : '';
+    } catch { return ''; }
+  }
   function renderVideo(video) {
     if (!video) return;
+    const durationText = video.duration || '00:22';
     setText(document.getElementById('active-video-title'), video.title);
     setText(document.getElementById('active-video-description'), video.description);
+    setText(document.getElementById('active-video-duration-label'), `Durasi: ${durationText}`);
     setText(document.getElementById('player-slide-title'), video.title);
+
     const stage = document.getElementById('video-stage');
     if (stage && video.url) {
       if (stage.nextElementSibling) stage.nextElementSibling.hidden = true;
-      if (video.type === 'mp4' && /^https:\/\//i.test(video.url)) stage.innerHTML = `<video controls playsinline class="w-full h-full object-contain" src="${esc(video.url)}" aria-label="${esc(video.title)}"></video>`;
-      else { const id = youtubeId(video.url); if (id) stage.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${esc(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`; }
+      stage.classList.remove('p-5', 'sm:p-8');
+      if (video.type === 'upload' || video.url.startsWith('data:video/') || (video.type === 'mp4' && /^https:\/\//i.test(video.url))) {
+        stage.innerHTML = `<video controls playsinline preload="metadata" class="w-full h-full object-contain bg-black" src="${esc(video.url)}" aria-label="${esc(video.title)}"></video>`;
+      } else if (video.type === 'gdrive' || video.url.includes('drive.google.com')) {
+        const embed = googleDriveEmbedUrl(video.url);
+        if (embed) stage.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="${embed}" title="${esc(video.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      } else {
+        const id = youtubeId(video.url);
+        if (id) stage.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${esc(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      }
     }
+
     const keypoints = document.getElementById('active-video-keypoints');
-    if (keypoints) keypoints.innerHTML = (video.keypoints || []).map((point) => `<li class="flex gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"><span class="text-medical-600">✓</span><span>${esc(point)}</span></li>`).join('');
-    const chapters = document.getElementById('video-chapters');
-    if (chapters) chapters.innerHTML = (video.chapters || []).map((chapter, i) => `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"><p class="font-bold text-xs">${esc(chapter.time)} · ${esc(chapter.title)}</p><p class="text-xs text-slate-500 mt-1">${esc(chapter.caption)}</p></div>`).join('');
+    if (keypoints) {
+      keypoints.innerHTML = (video.keypoints || []).map((point) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-medical-100 dark:bg-medical-950 text-medical-700 dark:text-medical-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span><span>${esc(point)}</span></li>`).join('');
+    }
+
+    const chaptersBox = document.getElementById('video-chapters');
+    const playerChaptersWrap = document.getElementById('player-chapters-list')?.parentElement;
+    const validChapters = Array.isArray(video.chapters) ? video.chapters.filter((ch) => ch && (ch.time || ch.title)) : [];
+    if (chaptersBox) {
+      if (validChapters.length) {
+        chaptersBox.hidden = false;
+        chaptersBox.innerHTML = validChapters.map((chapter) => `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"><p class="font-bold text-xs">${esc(chapter.time)} · ${esc(chapter.title)}</p><p class="text-xs text-slate-500 mt-1">${esc(chapter.caption)}</p></div>`).join('');
+      } else {
+        chaptersBox.hidden = true;
+      }
+    }
+    if (playerChaptersWrap && !validChapters.length) {
+      playerChaptersWrap.hidden = true;
+    }
+
+    const homeVideoCard = document.querySelector('#page-home [data-video-id]');
+    if (homeVideoCard) {
+      const homeSection = homeVideoCard.closest('section');
+      if (homeSection && video.sectionTitle) setText(homeSection.querySelector('h2'), video.sectionTitle);
+      const durBadge = homeVideoCard.querySelector('.font-mono.font-bold');
+      if (durBadge) durBadge.textContent = durationText;
+      const thumbBox = homeVideoCard.firstElementChild;
+      if (thumbBox && video.url) {
+        if (video.type === 'upload' || video.url.startsWith('data:video/') || video.type === 'mp4') {
+          const existingSvg = thumbBox.querySelector('svg');
+          if (existingSvg) existingSvg.outerHTML = `<video muted playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover opacity-85" src="${esc(video.url)}"></video>`;
+        } else {
+          const ytId = youtubeId(video.url);
+          const existingSvg = thumbBox.querySelector('svg');
+          if (ytId && existingSvg) existingSvg.outerHTML = `<img src="https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="${esc(video.title)}" class="absolute inset-0 w-full h-full object-cover opacity-85" />`;
+        }
+      }
+    }
     document.querySelectorAll('#page-home [data-video-title]').forEach((el) => el.textContent = video.title);
-    document.querySelectorAll('#page-home [data-video-description]').forEach((el) => el.textContent = video.description);
+    document.querySelectorAll('#page-home [data-video-description]').forEach((el) => el.textContent = video.previewSummary || video.description);
   }
   async function apply() {
     try {
@@ -74,6 +130,10 @@
       const profileSection = document.getElementById('profil-peneliti');
       if (profileSection) {
         const p = content.profile || {};
+        const avatarBox = profileSection.querySelector('.w-28.h-28');
+        if (avatarBox && p.photoUrl && (/^data:image\//i.test(p.photoUrl) || /^https:\/\//i.test(p.photoUrl))) {
+          avatarBox.innerHTML = `<img src="${esc(p.photoUrl)}" alt="Foto ${esc(p.name || 'Peneliti')}" class="w-full h-full object-cover" />`;
+        }
         setText(profileSection.querySelector('[data-profile-name]'), p.name);
         setText(profileSection.querySelector('[data-profile-id]'), `NIM / ID Peneliti: ${p.studentId || ''}`);
         setText(profileSection.querySelector('[data-profile-email]'), p.email);
