@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RICE·HARM Care — Media Edukasi Pertolongan Pertama Cedera Siswa SMK</title>
   <meta name="description" content="Media Edukasi Penelitian Pertolongan Pertama Cedera Muskuloskeletal Ringan (Metode RICE & Prinsip HARM) pada Siswa SMK." />
+  <link rel="icon" type="image/png" href="/assets/logo-umh.png" />
 
   <!-- Clean Humanist Geometric & Monospace Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -142,11 +143,7 @@
       <div class="flex items-center justify-between h-16 sm:h-[72px]">
         
         <a href="/" data-route="/" class="nav-route-link flex items-center gap-3 group focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-primary-btn group-hover:bg-brand-700 transition-colors">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-          </div>
+          <img src="/assets/logo-umh.png" alt="Logo Universitas Mitra Husada" class="w-11 h-11 rounded-full object-cover border border-amber-300 shadow-card" />
           <div>
             <div class="flex items-center gap-2">
               <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
@@ -1112,7 +1109,11 @@
         <div class="space-y-6" id="featured-player-anchor">
           
           <div class="rounded-3xl bg-slate-950 border border-slate-800 overflow-hidden shadow-card-dark">
-            <div id="video-stage" class="relative aspect-video bg-gradient-to-br from-slate-900 via-brand-950 to-slate-950 flex flex-col justify-between p-5 sm:p-8 select-none overflow-hidden">
+            <div id="video-stage" class="relative aspect-video bg-black overflow-hidden">
+              <video class="absolute inset-0 w-full h-full object-contain" controls playsinline preload="metadata" aria-label="Video edukatif pertolongan pertama cedera ringan">
+                <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Adobe%20Express%20-%20WhatsApp%20Video%202026-11-28%20at%209.01.43%20AM-3UB89JP0n7VInPL8aslBcr4yIVig1U.mp4" type="video/mp4" />
+                Browser Anda tidak mendukung pemutaran video.
+              </video>
               <div class="flex items-center justify-between gap-2 z-10">
                 <span id="player-stage-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-300 text-[11px] font-bold">
                   Video Edukatif Terpadu • SMK &amp; UKS
@@ -1141,7 +1142,7 @@
               </button>
             </div>
 
-            <div class="bg-slate-900 px-4 sm:px-6 py-3.5 border-t border-slate-800 space-y-2.5">
+            <div class="hidden bg-slate-900 px-4 sm:px-6 py-3.5 border-t border-slate-800 space-y-2.5">
               <input type="range" id="player-scrubber" min="0" max="100" value="0" aria-label="Garis Waktu Video" class="video-scrubber w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer" />
 
               <div class="flex items-center justify-between gap-2 text-slate-200">
