@@ -1073,23 +1073,24 @@
                 Lanjut ke Video Edukatif &rarr;
               </a>
             </div>
-            <form id="quiz-submit-form" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-white/20 pt-5">
-              <div>
-                <label for="quiz-student-name" class="block text-xs font-bold text-brand-100 mb-1.5">Nama siswa <span aria-hidden="true">*</span></label>
-                <input id="quiz-student-name" name="studentName" type="text" maxlength="120" required autocomplete="name" class="w-full rounded-xl border border-white/25 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-white" placeholder="Masukkan nama lengkap" />
-              </div>
-              <div>
-                <label for="quiz-class-name" class="block text-xs font-bold text-brand-100 mb-1.5">Kelas (opsional)</label>
-                <input id="quiz-class-name" name="className" type="text" maxlength="120" autocomplete="organization-title" class="w-full rounded-xl border border-white/25 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-white" placeholder="Contoh: XI TKJ 1" />
-              </div>
-              <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                <button id="quiz-submit-btn" type="submit" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-extrabold transition-colors">
-                  Kirim Hasil ke Panel Admin
-                </button>
-                <p id="quiz-submit-status" class="text-xs sm:text-sm text-brand-100" role="status" aria-live="polite"></p>
-              </div>
-            </form>
           </div>
+
+          <form id="quiz-submit-form" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 p-5 rounded-2xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800">
+            <div>
+              <label for="quiz-student-name" class="block text-xs font-bold text-brand-800 dark:text-brand-200 mb-1.5">Nama siswa <span aria-hidden="true">*</span></label>
+              <input id="quiz-student-name" name="studentName" type="text" maxlength="120" required autocomplete="name" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Masukkan nama lengkap" />
+            </div>
+            <div>
+              <label for="quiz-class-name" class="block text-xs font-bold text-brand-800 dark:text-brand-200 mb-1.5">Kelas (opsional)</label>
+              <input id="quiz-class-name" name="className" type="text" maxlength="120" autocomplete="organization-title" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Contoh: XI TKJ 1" />
+            </div>
+            <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+              <button id="quiz-submit-btn" type="submit" disabled class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-extrabold transition-colors">
+                Kirim Hasil ke Panel Admin
+              </button>
+              <p id="quiz-submit-status" class="text-xs sm:text-sm text-brand-800 dark:text-brand-200" role="status" aria-live="polite">Jawab semua pertanyaan sebelum mengirim hasil ke panel admin.</p>
+            </div>
+          </form>
         </section>
 
       </div>
@@ -1992,8 +1993,15 @@
           });
         });
 
-        const answeredKeys = Object.keys(userQuizAnswers);
-        if (answeredKeys.length === QUIZ_QUESTIONS.length && summaryBox && scoreText && feedbackText) {
+        const allAnswered = QUIZ_QUESTIONS.every((question) => Number.isInteger(userQuizAnswers[question.id]));
+        const submitButton = document.getElementById('quiz-submit-btn');
+        const submitStatus = document.getElementById('quiz-submit-status');
+        if (submitButton) submitButton.disabled = !allAnswered;
+        if (submitStatus && !submitStatus.textContent) {
+          submitStatus.textContent = allAnswered ? '' : 'Jawab semua pertanyaan sebelum mengirim hasil ke panel admin.';
+        }
+
+        if (allAnswered && summaryBox && scoreText && feedbackText) {
           let score = 0;
           QUIZ_QUESTIONS.forEach((q) => {
             if (userQuizAnswers[q.id] === q.correctIndex) score++;
