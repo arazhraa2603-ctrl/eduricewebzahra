@@ -59,6 +59,7 @@ app.use(helmet({
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
       imgSrc: ["'self'", 'data:', 'https:'],
+      mediaSrc: ["'self'", 'data:', 'https:'],
       frameSrc: ['https://www.youtube-nocookie.com', 'https://www.youtube.com'],
       connectSrc: ["'self'"],
       objectSrc: ["'none'"],
@@ -68,7 +69,7 @@ app.use(helmet({
   },
   crossOriginEmbedderPolicy: false
 }));
-app.use(express.json({ limit: '256kb' }));
+app.use(express.json({ limit: '4.4mb' }));
 app.use(express.urlencoded({ extended: false, limit: '32kb' }));
 app.use(session({
   name: 'riceharm.sid',
@@ -119,6 +120,20 @@ if (!(await q('SELECT id FROM content LIMIT 1').get())) {
 function cleanString(value, max = 4000) {
   if (typeof value !== 'string') return '';
   return value.trim().slice(0, max);
+}
+function cleanImageDataOrUrl(value, maxDataChars = 600000) {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+    if (trimmed.length > maxDataChars) throw new Error('Ukuran gambar terlalu besar setelah kompresi.');
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' && trimmed.length <= 1000) return trimmed;
+  } catch {}
+  throw new Error('Format gambar tidak valid. Gunakan file JPG/PNG/WebP.');
 }
 function makeId(value) {
   const slug = cleanString(value, 80).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
@@ -186,23 +201,62 @@ function validateSingleton(kind, body) {
     const fields = { name: 120, studentId: 80, email: 180, researchTitle: 500, program: 200, institution: 200, advisor: 180, audience: 180 };
     const clean = Object.fromEntries(Object.entries(fields).map(([key, limit]) => [key, cleanString(data[key], limit)]));
     if (clean.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)) throw new Error('Format email tidak valid.');
+    clean.photoUrl = cleanImageDataOrUrl(data.photoUrl || '');
     return clean;
   }
+
+  const sectionTitle = cleanString(data.sectionTitle, 200);
   const title = cleanString(data.title, 300);
   const description = cleanString(data.description, 3000);
-  const url = cleanString(data.url, 1000);
-  const type = data.type === 'youtube' ? 'youtube' : data.type === 'mp4' ? 'mp4' : '';
+  const duration = cleanString(data.duration, 16) || '00:22';
+  const rawUrl = typeof data.url === 'string' ? data.url.trim() : '';
+  const type = ['youtube', 'mp4', 'upload'].includes(data.type) ? data.type : '';
+  const posterUrl = cleanImageDataOrUrl(data.posterUrl || '', 450000);
   const keypoints = Array.isArray(data.keypoints) ? data.keypoints.slice(0, 20).map((v) => cleanString(v, 500)).filter(Boolean) : [];
-  const chapters = Array.isArray(data.chapters) ? data.chapters.slice(0, 4).map((chapter) => ({
-    time: cleanString(chapter.time, 8), title: cleanString(chapter.title, 200), caption: cleanString(chapter.caption, 500)
-  })) : [];
-  if (!title || !description || !url || !type) throw new Error('Judul, deskripsi, URL, dan tipe video wajib diisi.');
-  let parsedUrl;
-  try { parsedUrl = new URL(url); } catch { throw new Error('URL video tidak valid.'); }
-  if (type === 'mp4' && (parsedUrl.protocol !== 'https:' || !/\.mp4$/i.test(parsedUrl.pathname))) throw new Error('URL MP4 harus HTTPS dan berakhiran .mp4.');
-  if (type === 'youtube' && !['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be', 'www.youtube-nocookie.com'].includes(parsedUrl.hostname.toLowerCase())) throw new Error('URL harus berasal dari YouTube.');
-  if (chapters.length !== 4 || chapters.some((chapter) => !/^\d{1,2}:[0-5]\d$/.test(chapter.time) || !chapter.title)) throw new Error('Isi tepat 4 chapter dengan waktu MM:SS yang valid dan judul.');
-  return { title, description, url, type, keypoints, chapters };
+  const chapters = Array.isArray(data.chapters)
+    ? data.chapters
+        .slice(0, 4)
+        .map((chapter) => ({
+          time: cleanString(chapter?.time, 8),
+          title: cleanString(chapter?.title, 200),
+          caption: cleanString(chapter?.caption, 500)
+        }))
+        .filter((chapter) => chapter.time || chapter.title || chapter.caption)
+    : [];
+
+  if (!title || !description || !rawUrl || !type) {
+    throw new Error('Judul, deskripsi, sumber video, dan tipe video wajib diisi.');
+  }
+
+  let validatedUrl = '';
+  if (type === 'upload') {
+    if (!/^data:video\/(mp4|webm);base64,[A-Za-z0-9+/=]+$/i.test(rawUrl)) {
+      throw new Error('File video tidak valid. Unggah file format .mp4 atau .webm.');
+    }
+    if (rawUrl.length > 4250000) {
+      throw new Error('Ukuran file video terlalu besar (maksimal 3 MB). Kompres video terlebih dahulu.');
+    }
+    validatedUrl = rawUrl;
+  } else {
+    if (rawUrl.length > 1000) throw new Error('URL video terlalu panjang.');
+    let parsedUrl;
+    try { parsedUrl = new URL(rawUrl); } catch { throw new Error('URL video tidak valid.'); }
+    if (type === 'mp4') {
+      if (parsedUrl.protocol !== 'https:') throw new Error('URL MP4 wajib menggunakan HTTPS.');
+      validatedUrl = rawUrl;
+    } else if (type === 'youtube') {
+      if (!['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be', 'www.youtube-nocookie.com'].includes(parsedUrl.hostname.toLowerCase())) {
+        throw new Error('URL harus berasal dari YouTube.');
+      }
+      validatedUrl = rawUrl;
+    }
+  }
+
+  if (chapters.some((chapter) => !/^\d{1,2}:[0-5]\d$/.test(chapter.time) || !chapter.title)) {
+    throw new Error('Setiap chapter yang diisi wajib memiliki waktu MM:SS yang valid dan judul.');
+  }
+
+  return { sectionTitle, title, description, duration, url: validatedUrl, type, posterUrl, keypoints, chapters };
 }
 
 async function loginRateLimit(req, res, next) {
@@ -220,7 +274,10 @@ async function loginRateLimit(req, res, next) {
 }
 app.get('/api/csrf', (req, res) => res.json({ csrfToken: csrfToken(req) }));
 app.get('/api/session', (req, res) => res.json({ authenticated: Boolean(req.session.adminId), email: req.session.adminEmail || null }));
-app.get('/api/public/content', async (req, res) => res.json(await publicContent()));
+app.get('/api/public/content', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json(await publicContent());
+});
 
 app.post('/api/admin/login', loginRateLimit, requireCsrf, async (req, res, next) => {
   try {
@@ -297,38 +354,4 @@ app.post('/api/quiz/submit', requireCsrf, async (req, res) => {
     submitted.push({ id: question.id, selectedIndex, correct });
   }
   const result = await q('INSERT INTO quiz_scores(student_name, class_name, score, total, answers_json) VALUES (?, ?, ?, ?, ?)').run(studentName, className, score, questions.length, JSON.stringify(submitted));
-  res.status(201).json({ id: result.lastInsertRowid, score, total: questions.length, feedback: 'Hasil kuis tersimpan. Terima kasih sudah belajar.' });
-});
-
-app.get('/api/admin/scores.csv', requireAdmin, async (req, res) => {
-  const rows = await q('SELECT id, student_name, class_name, score, total, created_at FROM quiz_scores ORDER BY id DESC').all();
-  const cell = (value) => {
-    let text = String(value ?? '').replace(/[\r\n]+/g, ' ');
-    if (/^[=+\-@\t]/.test(text)) text = `'${text}`;
-    return `"${text.replace(/"/g, '""')}"`;
-  };
-  const csv = ['ID,Nama Siswa,Kelas,Skor,Total,Waktu', ...rows.map((r) => [r.id, r.student_name, r.class_name, r.score, r.total, r.created_at].map(cell).join(','))].join('\r\n');
-  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="riwayat-skor-rice-harm.csv"');
-  res.send(`\uFEFF${csv}`);
-});
-
-const publicDir = path.join(__dirname, 'public');
-app.use('/assets', express.static(path.join(publicDir, 'assets'), { maxAge: isProduction ? '1d' : 0 }));
-app.get('/admin/login', (req, res) => res.sendFile(path.join(publicDir, 'admin-login.html')));
-app.get('/admin', (req, res) => res.sendFile(path.join(publicDir, 'admin.html')));
-app.get(['/','/materi','/video-edukatif'], (req, res) => res.sendFile(path.join(publicDir, 'index.html')));
-app.use((req, res) => req.path.startsWith('/api/')
-  ? res.status(404).json({ error: 'API route tidak ditemukan.' })
-  : res.status(404).type('html').send('<!doctype html><html lang="id"><meta charset="utf-8"><title>Halaman tidak ditemukan</title><body><h1>Halaman tidak ditemukan</h1><p><a href="/">Kembali ke beranda</a></p></body></html>'));
-app.use((err, req, res, next) => {
-  console.error(err);
-  if (res.headersSent) return next(err);
-  res.status(500).json({ error: 'Terjadi kesalahan server.' });
-});
-
-app.listen(PORT, () => console.log(`RICE·HARM Care berjalan di http://localhost:${PORT}`));
-}
-
-main().catch((error) => { console.error(error); process.exitCode = 1; });
-
+  res.status(2
