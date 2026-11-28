@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RICE·HARM Care — Pertolongan Pertama Cedera Muskuloskeletal Ringan Siswa SMK</title>
+  <title>RICE·HARM Care — Media Edukasi Pertolongan Pertama Cedera Siswa SMK</title>
   <meta name="description" content="Media Edukasi Penelitian Pertolongan Pertama Cedera Muskuloskeletal Ringan (Metode RICE & Prinsip HARM) pada Siswa SMK." />
 
-  <!-- Google Font: Montserrat -->
+  <!-- Clean Humanist Geometric & Monospace Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,41 +19,49 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Montserrat', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            medical: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              200: '#99f6e4',
-              300: '#5eead4',
-              400: '#2dd4bf',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
-              950: '#042f2e',
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#172554',
             },
-            harm: {
-              50: '#fff1f2',
-              100: '#ffe4e6',
-              200: '#fecdd3',
-              300: '#fda4af',
-              400: '#fb7185',
-              500: '#f43f5e',
-              600: '#e11d48',
-              700: '#be123c',
-              800: '#9f1239',
-              900: '#881337',
-              950: '#4c0519',
+            danger: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              200: '#fecaca',
+              300: '#fca5a5',
+              400: '#f87171',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+              950: '#450a0a',
+            },
+            surface: {
+              light: '#f8fafc',
+              dark: '#0b0f17',
+              cardDark: '#131926',
+              elevatedDark: '#1a2234',
             }
           },
           boxShadow: {
-            'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
-            'soft-dark': '0 10px 30px -10px rgba(0, 0, 0, 0.45)',
-            'glow-teal': '0 8px 25px -5px rgba(13, 148, 136, 0.35)',
-            'glow-rose': '0 8px 25px -5px rgba(225, 29, 72, 0.35)',
+            'card': '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06)',
+            'card-hover': '0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -6px rgba(37, 99, 235, 0.12)',
+            'card-dark': '0 4px 20px -2px rgba(0, 0, 0, 0.45)',
+            'primary-btn': '0 8px 20px -4px rgba(37, 99, 235, 0.4)',
+            'danger-btn': '0 8px 20px -4px rgba(220, 38, 38, 0.38)',
           }
         }
       }
@@ -62,30 +70,30 @@
 
   <style>
     body {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow-x: hidden;
+      letter-spacing: -0.01em;
     }
 
-    .glass-header {
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    h1, h2, h3 {
+      letter-spacing: -0.025em;
     }
 
-    .edu-card {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    .ui-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
-    .edu-card:hover {
-      transform: translateY(-4px);
+    .ui-card:hover {
+      transform: translateY(-3px);
     }
 
-    @keyframes targetHighlight {
-      0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55); }
-      50% { box-shadow: 0 0 0 10px rgba(13, 148, 136, 0.15); }
-      100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    @keyframes targetRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+      60% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.12); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
     }
     .section-highlight {
-      animation: targetHighlight 1.8s ease-out;
-      border-color: #0d9488 !important;
+      animation: targetRing 1.6s ease-out;
+      border-color: #2563eb !important;
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -96,73 +104,65 @@
       scrollbar-width: none;
     }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      70% { transform: scale(1.25); opacity: 0; }
-      100% { transform: scale(1.25); opacity: 0; }
-    }
-    .pulse-dot::before {
-      content: '';
-      position: absolute;
-      inset: -3px;
+    input[type="range"].video-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
       border-radius: 9999px;
-      background-color: #e11d48;
-      animation: pulseRing 2s infinite;
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-    .animate-float-slow {
-      animation: floatSlow 3.5s ease-in-out infinite;
+      background: #3b82f6;
+      border: 2px solid #ffffff;
+      cursor: pointer;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-medical-600 selection:text-white">
+<body class="bg-surface-light text-slate-900 dark:bg-surface-dark dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-brand-600 selection:text-white">
 
-  <!-- GLOBAL STICKY GLASSMORPHISM HEADER -->
-  <header class="sticky top-0 z-40 glass-header bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+  <!-- =====================================================================
+       MODERN STICKY HEADER & CLEAN SEGMENTED NAVIGATION
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-surface-dark/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="bg-slate-900 dark:bg-slate-950 text-slate-300 text-[11px] sm:text-xs py-1.5 px-4 border-b border-slate-800">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 text-medical-400 font-semibold">
-            <span class="w-2 h-2 rounded-full bg-medical-400"></span>
-            Prototipe Web Riset K3 &amp; UKS SMK
-          </span>
-          <span class="hidden md:inline text-slate-500">|</span>
-          <span class="hidden md:inline text-slate-400">Pertolongan Pertama Cedera Muskuloskeletal Ringan</span>
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 truncate">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span class="font-semibold text-white">Portal Riset K3 &amp; UKS SMK</span>
+          <span class="hidden sm:inline text-slate-500">&bull;</span>
+          <span class="hidden sm:inline text-slate-400 truncate">Pertolongan Pertama Cedera Muskuloskeletal Ringan</span>
         </div>
-        <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700/80 px-3 py-0.5 rounded-full text-[11px]">
-          <svg class="w-3 h-3 text-medical-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span class="text-white font-semibold tracking-tight">webpeneliti.web.id</span>
+        <div class="flex items-center gap-2 shrink-0 bg-slate-800/90 px-3 py-0.5 rounded-full border border-slate-700/80">
+          <span class="text-slate-300 font-medium">webpeneliti.web.id</span>
           <span class="text-slate-600">&bull;</span>
-          <span id="live-page-label" class="text-medical-300 font-bold">Beranda</span>
+          <span id="live-page-label" class="text-brand-400 font-bold">Beranda</span>
         </div>
       </div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-18">
+      <div class="flex items-center justify-between h-16 sm:h-[72px]">
+        
         <a href="/" data-route="/" class="nav-route-link flex items-center gap-3 group focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-medical-600 to-teal-500 flex items-center justify-center text-white shadow-glow-teal group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.97-3.05 9.19-7 10.5C8.05 20.19 5 15.97 5 11V6l7-3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5v5M9.5 11h5" />
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-primary-btn group-hover:bg-brand-700 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">RICE<span class="text-medical-600 dark:text-medical-400">·</span>HARM</span>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-medical-100 text-medical-800 dark:bg-medical-900/60 dark:text-medical-300">Care</span>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
+                RICE<span class="text-brand-600 dark:text-brand-400">·</span>HARM Care
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800">
+                UKS SMK
+              </span>
             </div>
-            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">MedEdu SMK • First Aid Guide</p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">
+              Panduan Pertolongan Pertama Cedera Ringan
+            </p>
           </div>
         </a>
 
-        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1.5 bg-slate-100/80 dark:bg-slate-800/80 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70">
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-surface-cardDark p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
           <a href="/" data-route="/" class="nav-route-link nav-item px-4 py-2 rounded-xl text-sm font-semibold transition-all">
             Beranda
           </a>
@@ -174,24 +174,22 @@
           </a>
         </nav>
 
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button type="button" id="open-emergency-btn" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-harm-600 hover:bg-harm-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-glow-rose transition-all cursor-pointer">
-            <span class="relative flex h-2.5 w-2.5 pulse-dot">
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
-            </span>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="open-emergency-btn" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-danger-600 hover:bg-danger-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-danger-btn transition-all cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
             <span>Darurat 1 Menit</span>
           </button>
 
-          <button type="button" id="theme-toggle-btn" aria-label="Ubah Tema Gelap atau Terang" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition-colors cursor-pointer">
+          <button type="button" id="theme-toggle-btn" aria-label="Ubah Mode Gelap atau Terang" class="p-2.5 rounded-xl bg-white dark:bg-surface-cardDark hover:bg-slate-100 dark:hover:bg-surface-elevatedDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer">
             <svg id="icon-sun" class="w-5 h-5 hidden text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <svg id="icon-moon" class="w-5 h-5 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg id="icon-moon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
 
-          <button type="button" id="mobile-menu-btn" aria-label="Buka Menu Navigasi" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition-colors cursor-pointer">
+          <button type="button" id="mobile-menu-btn" aria-label="Buka Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-white dark:bg-surface-cardDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 cursor-pointer">
             <svg id="hamburger-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -200,67 +198,68 @@
             </svg>
           </button>
         </div>
+
       </div>
     </div>
 
-    <div id="mobile-menu-panel" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+    <div id="mobile-menu-panel" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-cardDark px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
       <a href="/" data-route="/" class="nav-route-link mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold">
         <span>Beranda</span>
-        <span class="text-xs opacity-70">&rarr;</span>
+        <span class="text-xs opacity-60">&rarr;</span>
       </a>
       <a href="/materi" data-route="/materi" class="nav-route-link mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold">
         <span>Materi Lengkap</span>
-        <span class="text-xs opacity-70">&rarr;</span>
+        <span class="text-xs opacity-60">&rarr;</span>
       </a>
       <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold">
         <span>Video Edukatif</span>
-        <span class="text-xs opacity-70">&rarr;</span>
+        <span class="text-xs opacity-60">&rarr;</span>
       </a>
     </div>
   </header>
 
-  <main id="app-main" class="min-h-[calc(100vh-140px)]">
+  <!-- =====================================================================
+       MAIN CONTENT VIEWPORT
+  ====================================================================== -->
+  <main id="app-main">
 
-    <!-- PAGE 1: HALAMAN UTAMA (/) -->
+    <!-- ===================================================================
+         PAGE 1: HALAMAN UTAMA (BERANDA)
+    ==================================================================== -->
     <div id="page-home" class="page-view">
 
       <!-- SECTION 1: HERO SECTION -->
-      <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24 border-b border-slate-200/70 dark:border-slate-800/70">
-        <div class="absolute inset-0 pointer-events-none overflow-hidden">
-          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-medical-500/10 dark:bg-medical-500/15 blur-3xl"></div>
-          <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-teal-400/10 dark:bg-teal-500/10 blur-3xl"></div>
-        </div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section class="pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-medical-50 dark:bg-medical-950/80 border border-medical-200 dark:border-medical-800 text-medical-700 dark:text-medical-300 text-xs sm:text-sm font-semibold">
-                <svg class="w-4 h-4 text-medical-600 dark:text-medical-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/90 border border-brand-200/80 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-semibold">
+                <svg class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
-                <span>Media Edukasi Penelitian • Kesehatan &amp; Keselamatan Kerja Siswa SMK</span>
+                <span>Media Edukasi Penelitian • K3 &amp; UKS Siswa SMK</span>
               </div>
 
-              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.18]">
-                Pertolongan Pertama <span class="text-transparent bg-clip-text bg-gradient-to-r from-medical-600 to-teal-500 dark:from-medical-400 dark:to-teal-300">Cedera Muskuloskeletal Ringan</span> pada Siswa SMK
+              <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-slate-900 dark:text-white leading-[1.15]">
+                Pertolongan Pertama <span class="text-brand-600 dark:text-brand-400">Cedera Muskuloskeletal Ringan</span> pada Siswa SMK
               </h1>
 
               <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                Website penelitian ini dirancang sebagai <strong class="font-semibold text-slate-800 dark:text-slate-100">panduan interaktif berbasis bukti</strong> bagi siswa SMK dan petugas UKS dalam menangani cedera ringan saat praktik bengkel maupun olahraga menggunakan <span class="text-medical-700 dark:text-medical-400 font-semibold">Metode RICE</span> serta menghindari kesalahan penanganan fase awal (<span class="text-harm-600 dark:text-harm-400 font-semibold">Prinsip HARM</span>).
+                Platform edukasi penelitian untuk membantu siswa SMK dan petugas UKS menangani cedera ringan saat praktik bengkel maupun olahraga menggunakan <strong class="font-bold text-slate-900 dark:text-white">Metode RICE</strong> serta mencegah tindakan keliru pada fase awal (<strong class="font-bold text-danger-600 dark:text-danger-400">Prinsip HARM</strong>).
               </p>
 
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                <a href="/materi" data-route="/materi" class="nav-route-link inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-medical-600 hover:bg-medical-700 text-white font-bold text-sm sm:text-base shadow-glow-teal transition-all active:scale-98">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                  </svg>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+                <a href="/materi" data-route="/materi" class="nav-route-link inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-primary-btn transition-all">
                   <span>Pelajari Materi Lengkap</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
                 </a>
 
-                <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-bold text-sm sm:text-base border border-slate-200 dark:border-slate-700 shadow-soft transition-all active:scale-98">
-                  <span class="w-7 h-7 rounded-full bg-medical-100 dark:bg-medical-900/70 text-medical-600 dark:text-medical-300 flex items-center justify-center">
-                    <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white dark:bg-surface-cardDark hover:bg-slate-50 dark:hover:bg-surface-elevatedDark text-slate-800 dark:text-white font-bold text-sm sm:text-base border border-slate-200 dark:border-slate-700 shadow-card transition-all active:scale-[0.98]">
+                  <span class="w-7 h-7 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
                     </svg>
                   </span>
@@ -268,54 +267,60 @@
                 </a>
               </div>
 
-              <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+              <div class="grid grid-cols-3 gap-4 pt-5 border-t border-slate-200/80 dark:border-slate-800">
                 <div>
-                  <p class="text-xl sm:text-2xl font-extrabold text-medical-600 dark:text-medical-400">4 Langkah</p>
-                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Protokol Aman RICE</p>
+                  <span class="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">PROTOKOL</span>
+                  <p class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">4 Langkah RICE</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Penanganan awal aman</p>
                 </div>
                 <div>
-                  <p class="text-xl sm:text-2xl font-extrabold text-harm-600 dark:text-harm-400">4 Larangan</p>
-                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Cegah Prinsip HARM</p>
+                  <span class="font-mono text-xs font-bold text-danger-600 dark:text-danger-400">LARANGAN</span>
+                  <p class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">4 Prinsip HARM</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Cegah perburukan akut</p>
                 </div>
                 <div>
-                  <p class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400">5 Tanda</p>
-                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Red Flags Rujukan UKS</p>
+                  <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">TRIASE UKS</span>
+                  <p class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">5 Red Flags</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Indikator rujukan medis</p>
                 </div>
               </div>
             </div>
 
-            <!-- Right Column: Interactive Card "Panduan Cepat Darurat (1 Menit)" -->
+            <!-- Right 5 Columns: Interactive "Panduan Cepat Darurat (1 Menit)" Card -->
             <div class="lg:col-span-5">
-              <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft dark:shadow-soft-dark p-6 sm:p-7 relative overflow-hidden">
-                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-medical-500 via-teal-400 to-harm-500"></div>
-
-                <div class="flex items-start justify-between gap-3 mb-5">
+              <div class="rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200/90 dark:border-slate-800 shadow-card dark:shadow-card-dark p-6 sm:p-7">
+                
+                <div class="flex items-start justify-between gap-3 mb-4">
                   <div>
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-harm-600 dark:text-harm-400 bg-harm-50 dark:bg-harm-950/60 px-2.5 py-1 rounded-lg border border-harm-200/70 dark:border-harm-800/60 mb-2">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-danger-600 dark:text-danger-400 bg-danger-50 dark:bg-danger-950/70 px-2.5 py-1 rounded-lg border border-danger-200/80 dark:border-danger-800/70 mb-2">
                       <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
-                      Ringkasan 1 Menit
+                      Protokol 1 Menit
                     </span>
                     <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
                       Panduan Cepat Darurat
                     </h2>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      Klik tiap langkah untuk menandai tindakan saat terjadi cedera
+                      Centang setiap langkah saat menangani cedera ringan
                     </p>
                   </div>
-                  <button type="button" id="reset-hero-checklist" class="text-xs font-semibold text-medical-600 dark:text-medical-400 hover:underline px-2 py-1 rounded-lg cursor-pointer">
+                  <button type="button" id="reset-hero-checklist" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline px-2 py-1 rounded-lg cursor-pointer">
                     Reset
                   </button>
                 </div>
 
-                <div class="space-y-3" id="hero-emergency-steps">
-                  <label class="hero-step-item flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-medical-400 dark:hover:border-medical-500 transition-all cursor-pointer select-none">
-                    <input type="checkbox" class="hero-step-check mt-1 w-4 h-4 rounded text-medical-600 focus:ring-medical-500 border-slate-300 cursor-pointer" />
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+                  <div id="hero-checklist-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
+                </div>
+
+                <div class="space-y-2.5" id="hero-emergency-steps">
+                  <label class="hero-step-item flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-elevatedDark/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-brand-400 transition-all cursor-pointer select-none">
+                    <input type="checkbox" class="hero-step-check mt-1 w-4 h-4 rounded accent-brand-600 cursor-pointer shrink-0" />
                     <div class="flex-1">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-medical-700 dark:text-medical-400">1. Berhenti &amp; Amankan</span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-medical-100 dark:bg-medical-900/60 text-medical-800 dark:text-medical-300">REST</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-400">1. Berhenti &amp; Amankan</span>
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-brand-100/80 dark:bg-brand-950 text-brand-700 dark:text-brand-300">REST</span>
                       </div>
                       <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-snug">
                         Hentikan aktivitas praktik bengkel/olahraga dan hindari memaksakan gerak pada area nyeri.
@@ -323,25 +328,25 @@
                     </div>
                   </label>
 
-                  <label class="hero-step-item flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-medical-400 dark:hover:border-medical-500 transition-all cursor-pointer select-none">
-                    <input type="checkbox" class="hero-step-check mt-1 w-4 h-4 rounded text-medical-600 focus:ring-medical-500 border-slate-300 cursor-pointer" />
+                  <label class="hero-step-item flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-elevatedDark/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-brand-400 transition-all cursor-pointer select-none">
+                    <input type="checkbox" class="hero-step-check mt-1 w-4 h-4 rounded accent-brand-600 cursor-pointer shrink-0" />
                     <div class="flex-1">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-medical-700 dark:text-medical-400">2. Dinginkan &amp; Balut</span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-medical-100 dark:bg-medical-900/60 text-medical-800 dark:text-medical-300">ICE &amp; COMP</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-400">2. Dinginkan &amp; Balut</span>
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-brand-100/80 dark:bg-brand-950 text-brand-700 dark:text-brand-300">ICE &amp; COMP</span>
                       </div>
                       <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-snug">
-                        Kompres dingin terbalut kain/handuk lalu balut elastis secukupnya tanpa terlalu ketat.
+                        Kompres dingin terbalut kain/handuk bersih, lalu balut elastis secukupnya tanpa terlalu ketat.
                       </p>
                     </div>
                   </label>
 
-                  <label class="hero-step-item flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-medical-400 dark:hover:border-medical-500 transition-all cursor-pointer select-none">
-                    <input type="checkbox" class="hero-step-check mt-1 w-4 h-4 rounded text-medical-600 focus:ring-medical-500 border-slate-300 cursor-pointer" />
+                  <label class="hero-step-item flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-elevatedDark/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-brand-400 transition-all cursor-pointer select-none">
+                    <input type="checkbox" class="hero-step-check mt-1 w-4 h-4 rounded accent-brand-600 cursor-pointer shrink-0" />
                     <div class="flex-1">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-medical-700 dark:text-medical-400">3. Tinggikan</span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-medical-100 dark:bg-medical-900/60 text-medical-800 dark:text-medical-300">ELEVATION</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-400">3. Tinggikan</span>
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-brand-100/80 dark:bg-brand-950 text-brand-700 dark:text-brand-300">ELEVATION</span>
                       </div>
                       <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-snug">
                         Ganjal bagian cedera dengan bantal/penyangga saat istirahat agar lebih tinggi dari jantung.
@@ -349,27 +354,24 @@
                     </div>
                   </label>
 
-                  <label class="hero-step-item flex items-start gap-3.5 p-3.5 rounded-2xl bg-harm-50/70 dark:bg-harm-950/30 border border-harm-200/80 dark:border-harm-800/60 hover:border-harm-400 transition-all cursor-pointer select-none">
-                    <input type="checkbox" class="hero-step-check mt-1 w-4 h-4 rounded text-harm-600 focus:ring-harm-500 border-harm-300 cursor-pointer" />
+                  <label class="hero-step-item flex items-start gap-3.5 p-3.5 rounded-2xl bg-danger-50/70 dark:bg-danger-950/35 border border-danger-200/80 dark:border-danger-800/60 hover:border-danger-400 transition-all cursor-pointer select-none">
+                    <input type="checkbox" class="hero-step-check mt-1 w-4 h-4 rounded accent-danger-600 cursor-pointer shrink-0" />
                     <div class="flex-1">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-harm-700 dark:text-harm-400">4. Cegah HARM &amp; Pantau</span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-harm-100 dark:bg-harm-900/70 text-harm-800 dark:text-harm-300">RED FLAGS</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-danger-700 dark:text-danger-400">4. Cegah HARM &amp; Pantau</span>
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-danger-100 dark:bg-danger-900/70 text-danger-700 dark:text-danger-300">UKS</span>
                       </div>
-                      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-1 leading-snug">
+                      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1 leading-snug">
                         Jangan dipijat/diurut atau diberi panas di fase awal; jika ada tanda bahaya, segera bawa ke UKS/Faskes.
                       </p>
                     </div>
                   </label>
                 </div>
 
-                <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                  <span id="hero-checklist-status" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/4 langkah ditandai</span>
-                  <a href="/materi" data-route="/materi" data-target="modul-redflags" class="nav-route-link text-xs font-bold text-harm-600 dark:text-harm-400 hover:underline inline-flex items-center gap-1">
-                    <span>Cek 5 Tanda Bahaya UKS</span>
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
+                <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <span id="hero-checklist-status" class="font-semibold text-slate-500 dark:text-slate-400">0 dari 4 langkah selesai</span>
+                  <a href="/materi" data-route="/materi" data-target="modul-redflags" class="nav-route-link font-bold text-danger-600 dark:text-danger-400 hover:underline">
+                    Cek Red Flags UKS &rarr;
                   </a>
                 </div>
               </div>
@@ -379,21 +381,21 @@
         </div>
       </section>
 
-      <!-- SECTION 2: PREVIEW ISI MATERI (4 MODUL -> /materi) -->
-      <section class="py-16 sm:py-20 bg-white dark:bg-slate-900/40 border-b border-slate-200/70 dark:border-slate-800/70">
+      <!-- SECTION 2: PREVIEW ISI MATERI (4 MODULE CARDS -> /materi) -->
+      <section class="py-16 sm:py-20 bg-white dark:bg-surface-cardDark/40 border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-medical-600 dark:text-medical-400">Kurikulum Edukasi</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">
-                Preview Isi Materi Pertolongan Pertama
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Kurikulum Edukasi</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+                Preview Materi Pertolongan Pertama SMK
               </h2>
               <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
-                Pilih salah satu modul di bawah ini untuk langsung menuju bagian materi lengkap dan panduan interaktif di halaman <strong class="font-semibold text-medical-700 dark:text-medical-300">Materi Lengkap</strong>.
+                Klik modul di bawah ini untuk membaca panduan lengkap beserta prosedur pertolongan pertama dan indikator rujukan UKS.
               </p>
             </div>
-            <a href="/materi" data-route="/materi" class="nav-route-link inline-flex items-center gap-2 text-sm font-bold text-medical-600 dark:text-medical-400 hover:text-medical-700 dark:hover:text-medical-300 shrink-0">
-              <span>Lihat Semua Materi</span>
+            <a href="/materi" data-route="/materi" class="nav-route-link inline-flex items-center gap-2 text-sm font-bold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 shrink-0">
+              <span>Buka Halaman Materi Lengkap</span>
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
@@ -401,86 +403,106 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <article data-route="/materi" data-target="modul-pengantar" class="nav-route-link edu-card group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-medical-500 p-6 flex flex-col justify-between cursor-pointer shadow-soft">
+            <article data-route="/materi" data-target="modul-pengantar" class="nav-route-link ui-card group rounded-2xl bg-surface-light dark:bg-surface-cardDark border border-slate-200/90 dark:border-slate-800 hover:border-brand-500 p-6 flex flex-col justify-between cursor-pointer shadow-card">
               <div>
-                <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                  </svg>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-xs font-bold text-slate-400">01</span>
                 </div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Modul 1 • Pengantar</span>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 group-hover:text-medical-600 dark:group-hover:text-medical-400 transition-colors">
-                  Cedera Ringan di Lingkungan SMK
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Pengantar Cedera di Lingkungan SMK
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
-                  Mengenal perbedaan <strong>Keseleo (Sprain)</strong>, <strong>Otot Ketarik (Strain)</strong>, dan <strong>Memar</strong> akibat praktik bengkel &amp; olahraga.
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  Memahami perbedaan <strong>Keseleo (Sprain)</strong>, <strong>Otot Ketarik (Strain)</strong>, dan <strong>Memar Ringan</strong> akibat praktik bengkel &amp; olahraga.
                 </p>
               </div>
-              <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-medical-600 dark:text-medical-400">
-                <span>Baca Selengkapnya</span>
+              <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-brand-600 dark:text-brand-400">
+                <span>Baca Modul 01</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
               </div>
             </article>
 
-            <article data-route="/materi" data-target="modul-rice" class="nav-route-link edu-card group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-medical-500 p-6 flex flex-col justify-between cursor-pointer shadow-soft">
+            <article data-route="/materi" data-target="modul-rice" class="nav-route-link ui-card group rounded-2xl bg-surface-light dark:bg-surface-cardDark border border-slate-200/90 dark:border-slate-800 hover:border-brand-500 p-6 flex flex-col justify-between cursor-pointer shadow-card">
               <div>
-                <div class="w-12 h-12 rounded-2xl bg-medical-100 dark:bg-medical-950 text-medical-600 dark:text-medical-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-11 h-11 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">02</span>
                 </div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-medical-600 dark:text-medical-400">Modul 2 • Tindakan Utama</span>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 group-hover:text-medical-600 dark:group-hover:text-medical-400 transition-colors">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                   Metode RICE: 4 Langkah Pertolongan
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
-                  Prosedur aman <strong>Rest</strong> (Istirahat), <strong>Ice</strong> (Kompres Dingin), <strong>Compression</strong> (Pembalutan), dan <strong>Elevation</strong> (Peninggian).
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  Standar pertolongan pertama cedera jaringan lunak melalui <strong>Rest</strong>, <strong>Ice</strong>, <strong>Compression</strong>, dan <strong>Elevation</strong>.
                 </p>
+                <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+                  <span class="px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800">R</span>
+                  <span class="px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800">I</span>
+                  <span class="px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800">C</span>
+                  <span class="px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800">E</span>
+                </div>
               </div>
-              <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-medical-600 dark:text-medical-400">
-                <span>Pelajari Metode RICE</span>
+              <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-brand-600 dark:text-brand-400">
+                <span>Pelajari RICE</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
               </div>
             </article>
 
-            <article data-route="/materi" data-target="modul-harm" class="nav-route-link edu-card group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-harm-500 p-6 flex flex-col justify-between cursor-pointer shadow-soft">
+            <article data-route="/materi" data-target="modul-harm" class="nav-route-link ui-card group rounded-2xl bg-surface-light dark:bg-surface-cardDark border border-slate-200/90 dark:border-slate-800 hover:border-danger-500 p-6 flex flex-col justify-between cursor-pointer shadow-card">
               <div>
-                <div class="w-12 h-12 rounded-2xl bg-harm-100 dark:bg-harm-950 text-harm-600 dark:text-harm-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-                  </svg>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-11 h-11 rounded-xl bg-danger-100 dark:bg-danger-950 text-danger-600 dark:text-danger-400 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-xs font-bold text-danger-600 dark:text-danger-400">03</span>
                 </div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-harm-600 dark:text-harm-400">Modul 3 • Peringatan</span>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 group-hover:text-harm-600 dark:group-hover:text-harm-400 transition-colors">
-                  Prinsip HARM: 4 Hal yang Dihindari
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-danger-600 dark:group-hover:text-danger-400 transition-colors">
+                  Prinsip HARM: 4 Larangan Fase Awal
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
-                  Larangan fase awal cedera: <strong>Heat</strong> (Panas), <strong>Alcohol</strong>, <strong>Running/Re-injury</strong>, dan <strong>Massage</strong> (Pijat/Urut).
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  Hal yang wajib dihindari pada cedera akut: <strong>Heat</strong>, <strong>Alcohol</strong>, <strong>Running/Re-injury</strong>, dan <strong>Massage</strong>.
                 </p>
+                <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+                  <span class="px-2 py-0.5 rounded-md bg-danger-50 dark:bg-danger-950 text-danger-700 dark:text-danger-300 border border-danger-200/70 dark:border-danger-800">H</span>
+                  <span class="px-2 py-0.5 rounded-md bg-danger-50 dark:bg-danger-950 text-danger-700 dark:text-danger-300 border border-danger-200/70 dark:border-danger-800">A</span>
+                  <span class="px-2 py-0.5 rounded-md bg-danger-50 dark:bg-danger-950 text-danger-700 dark:text-danger-300 border border-danger-200/70 dark:border-danger-800">R</span>
+                  <span class="px-2 py-0.5 rounded-md bg-danger-50 dark:bg-danger-950 text-danger-700 dark:text-danger-300 border border-danger-200/70 dark:border-danger-800">M</span>
+                </div>
               </div>
-              <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-harm-600 dark:text-harm-400">
+              <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-danger-600 dark:text-danger-400">
                 <span>Lihat Larangan HARM</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
               </div>
             </article>
 
-            <article data-route="/materi" data-target="modul-redflags" class="nav-route-link edu-card group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-amber-500 p-6 flex flex-col justify-between cursor-pointer shadow-soft">
+            <article data-route="/materi" data-target="modul-redflags" class="nav-route-link ui-card group rounded-2xl bg-surface-light dark:bg-surface-cardDark border border-slate-200/90 dark:border-slate-800 hover:border-amber-500 p-6 flex flex-col justify-between cursor-pointer shadow-card">
               <div>
-                <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                  </svg>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">04</span>
                 </div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Modul 4 • Rujukan Medis</span>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                  Tanda Bahaya (Red Flags) ke UKS
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                  Tanda Bahaya (Red Flags) &amp; Rujukan UKS
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
-                  Checklist 5 indikator bahaya untuk menentukan kapan korban harus segera dirujuk ke UKS atau fasilitas kesehatan.
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  Checklist 5 indikator klinis untuk menentukan kapan siswa harus segera dirujuk ke petugas UKS atau fasilitas kesehatan.
                 </p>
               </div>
               <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-amber-600 dark:text-amber-400">
-                <span>Cek Tanda Bahaya</span>
+                <span>Cek Red Flags</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
               </div>
             </article>
@@ -489,68 +511,78 @@
       </section>
 
       <!-- SECTION 3: PREVIEW VIDEO EDUKATIF (1 FEATURED VIDEO -> /video-edukatif) -->
-      <section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200/70 dark:border-slate-800/70">
+      <section class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-medical-600 dark:text-medical-400">Audio-Visual Learning</span>
-              <h2 data-video-section-title class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">
-                Video Edukatif Simulasi Pertolongan Pertama
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Demonstrasi Visual</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+                Video Edukatif Pertolongan Pertama
               </h2>
               <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
-                Pelajari demonstrasi visual singkat penanganan cedera praktik bengkel dan olahraga siswa SMK pada halaman <strong class="font-semibold text-medical-700 dark:text-medical-300">Video Edukatif</strong>.
+                Simulasi visual lengkap penanganan cedera muskuloskeletal ringan pada siswa SMK di halaman <strong class="font-semibold text-brand-700 dark:text-brand-300">Video Edukatif</strong>.
               </p>
             </div>
-            <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-medical-50 dark:hover:bg-slate-800 text-medical-700 dark:text-medical-300 font-bold text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-colors shrink-0">
+            <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-surface-cardDark hover:bg-brand-50 dark:hover:bg-surface-elevatedDark text-brand-700 dark:text-brand-300 font-bold text-sm border border-slate-200 dark:border-slate-700 shadow-card transition-colors shrink-0">
               <span>Buka Halaman Video Edukatif</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <span>&rarr;</span>
             </a>
           </div>
 
-          <!-- Single Featured Educational Video Card -->
-          <div data-route="/video-edukatif" data-video-id="vid-1" class="nav-route-link edu-card group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-medical-500 overflow-hidden shadow-soft cursor-pointer grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-6 relative aspect-video lg:aspect-auto lg:min-h-[300px] bg-gradient-to-br from-medical-800 via-teal-700 to-emerald-600 p-6 flex items-center justify-center overflow-hidden">
-              <img data-video-poster src="" alt="Thumbnail Video Edukatif" class="absolute inset-0 w-full h-full object-cover hidden group-hover:scale-105 transition-transform duration-300" />
-              <svg data-video-fallback-art class="w-full h-full max-h-44 text-white/95 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 320 160" fill="none">
-                <rect x="28" y="42" width="56" height="76" rx="12" fill="white" fill-opacity="0.14" stroke="#99f6e4" stroke-width="2" />
-                <text x="56" y="88" text-anchor="middle" fill="white" font-size="26" font-weight="800">R</text>
-                <rect x="96" y="42" width="56" height="76" rx="12" fill="white" fill-opacity="0.14" stroke="#99f6e4" stroke-width="2" />
-                <text x="124" y="88" text-anchor="middle" fill="white" font-size="26" font-weight="800">I</text>
-                <rect x="164" y="42" width="56" height="76" rx="12" fill="white" fill-opacity="0.14" stroke="#99f6e4" stroke-width="2" />
-                <text x="192" y="88" text-anchor="middle" fill="white" font-size="26" font-weight="800">C</text>
-                <rect x="232" y="42" width="56" height="76" rx="12" fill="white" fill-opacity="0.14" stroke="#99f6e4" stroke-width="2" />
-                <text x="260" y="88" text-anchor="middle" fill="white" font-size="26" font-weight="800">E</text>
+          <div data-route="/video-edukatif" data-video-id="vid-1" class="nav-route-link ui-card group rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200/90 dark:border-slate-800 hover:border-brand-500 overflow-hidden shadow-card cursor-pointer grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-6 relative aspect-video lg:aspect-auto lg:min-h-[300px] bg-gradient-to-br from-slate-900 via-brand-950 to-indigo-950 p-6 flex items-center justify-center overflow-hidden">
+              <svg class="w-full h-full max-h-44 text-white/95 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 320 160" fill="none">
+                <rect x="28" y="42" width="56" height="76" rx="12" fill="white" fill-opacity="0.12" stroke="#93c5fd" stroke-width="2" />
+                <text x="56" y="88" text-anchor="middle" fill="white" font-size="24" font-weight="800">R</text>
+                <rect x="96" y="42" width="56" height="76" rx="12" fill="white" fill-opacity="0.12" stroke="#93c5fd" stroke-width="2" />
+                <text x="124" y="88" text-anchor="middle" fill="white" font-size="24" font-weight="800">I</text>
+                <rect x="164" y="42" width="56" height="76" rx="12" fill="white" fill-opacity="0.12" stroke="#93c5fd" stroke-width="2" />
+                <text x="192" y="88" text-anchor="middle" fill="white" font-size="24" font-weight="800">C</text>
+                <rect x="232" y="42" width="56" height="76" rx="12" fill="white" fill-opacity="0.12" stroke="#93c5fd" stroke-width="2" />
+                <text x="260" y="88" text-anchor="middle" fill="white" font-size="24" font-weight="800">E</text>
               </svg>
-              <div class="absolute inset-0 bg-slate-950/25 group-hover:bg-slate-950/15 transition-colors flex items-center justify-center">
-                <div class="w-16 h-16 rounded-full bg-white/95 text-medical-600 shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 20 20">
+              <div class="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/10 transition-colors flex items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-white text-brand-600 shadow-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
                   </svg>
                 </div>
               </div>
-              <span class="absolute top-4 left-4 text-[11px] font-bold px-3 py-1 rounded-lg bg-slate-900/80 text-teal-300 backdrop-blur-sm">
-                Video Edukatif Utama
+              <span class="absolute top-4 left-4 font-mono text-[11px] font-bold px-3 py-1 rounded-lg bg-slate-950/80 text-brand-300">
+                VIDEO EDUKATIF UTAMA
               </span>
-              <span data-video-duration class="absolute bottom-4 right-4 text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-slate-950/85 text-white">
-                00:22
+              <span class="absolute bottom-4 right-4 font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-950/85 text-white">
+                05:30
               </span>
             </div>
 
             <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
               <div class="space-y-3">
-                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">Simulasi Visual • Bengkel &amp; UKS SMK</span>
-                <h3 data-video-title class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-medical-600 dark:group-hover:text-medical-400 transition-colors leading-snug">
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-600 dark:text-brand-400">
+                  <span>4 Bab Materi Terpadu</span>
+                  <span>&bull;</span>
+                  <span>Simulasi Bengkel &amp; UKS SMK</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors leading-snug">
                   Panduan Lengkap Pertolongan Pertama Cedera Ringan SMK (Metode RICE &amp; Prinsip HARM)
                 </h3>
-                <p data-video-description class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Video edukasi singkat yang memandu siswa SMK mengenali jenis cedera ringan (Sprain, Strain, Memar), mempraktikkan 4 langkah Metode RICE, menghindari larangan Prinsip HARM, serta mengenali tanda bahaya rujukan UKS.
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Video edukasi komprehensif yang memandu siswa SMK mengenali jenis cedera ringan (Sprain, Strain, Memar), mempraktikkan 4 langkah Metode RICE, menghindari larangan Prinsip HARM, serta mengenali tanda bahaya rujukan UKS.
                 </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-surface-light dark:bg-surface-elevatedDark text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">1. Cedera SMK</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-surface-light dark:bg-surface-elevatedDark text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">2. Metode RICE</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-surface-light dark:bg-surface-elevatedDark text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">3. Prinsip HARM</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-surface-light dark:bg-surface-elevatedDark text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">4. Red Flags UKS</span>
+                </div>
               </div>
-              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs sm:text-sm font-bold text-medical-600 dark:text-medical-400">
-                <span>Putar Video Edukatif &rarr;</span>
-                <span class="font-mono text-xs text-slate-400">Media Visual SMK</span>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-extrabold text-brand-600 dark:text-brand-400 inline-flex items-center gap-2">
+                  <span>Tonton Video Sekarang</span>
+                  <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </span>
+                <span class="font-mono text-xs text-slate-400">CC Bahasa Indonesia</span>
               </div>
             </div>
           </div>
@@ -558,28 +590,1702 @@
       </section>
 
       <!-- SECTION 4: PROFIL PENELITI -->
-      <section id="profil-peneliti" class="py-16 sm:py-20 bg-white dark:bg-slate-900/40">
+      <section class="py-16 sm:py-20 bg-white dark:bg-surface-cardDark/40">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-medical-600 dark:text-medical-400">Tim Riset &amp; Pengembangan</span>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Profil Peneliti</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">
-              Profil Peneliti Pengembang Media
+              Identitas Peneliti Pengembang Media
             </h2>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
               Informasi akademik peneliti penyusun konten dan media edukasi berbasis web untuk siswa SMK.
             </p>
           </div>
 
-          <div class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft dark:shadow-soft-dark overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="rounded-3xl bg-surface-light dark:bg-surface-cardDark border border-slate-200/90 dark:border-slate-800 shadow-card dark:shadow-card-dark overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             
-            <div class="lg:col-span-4 bg-gradient-to-br from-medical-700 via-teal-700 to-slate-900 text-white p-8 flex flex-col items-center justify-center text-center relative">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-bold tracking-wide mb-6">
-                <span>Peneliti Utama</span>
+            <div class="lg:col-span-4 bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white p-8 flex flex-col items-center justify-center text-center">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold mb-5">
+                Peneliti Utama
+              </span>
+
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/15 border-2 border-brand-300/60 flex items-center justify-center mb-4">
+                <svg class="w-14 h-14 text-white/90" viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="28" r="13" fill="currentColor" fill-opacity="0.9" />
+                  <path d="M16 66C16 53.85 26.745 44 40 44C53.255 44 64 53.85 64 66" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                </svg>
               </div>
 
-              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/15 border-4 border-teal-300/60 flex items-center justify-center shadow-lg mb-4 overflow-hidden">
-                <img id="researcher-photo" src="" alt="Foto Profil Peneliti" class="w-full h-full object-cover hidden" />
-                <svg id="researcher-photo-fallback" class="w-20 h-20 text-white/90" viewBox="0 0 80 80" fill="none">
-                  <circle cx="40" cy="28" r="14" fill="currentColor" fill-opacity="0.85" />
-                  <path d="M16 68C16 54.7452 26.7452 44 40 44C53.2548 44 64 54.7452 64 68" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-                  <circle
+              <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">
+                [Nama Lengkap Peneliti]
+              </h3>
+              <p class="font-mono text-xs text-brand-200 mt-1">
+                NIM / ID: [Nomor Induk Mahasiswa]
+              </p>
+
+              <button type="button" id="copy-researcher-email" data-email="peneliti@webpeneliti.web.id" class="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 font-mono text-xs font-semibold transition-colors cursor-pointer">
+                <span>peneliti@webpeneliti.web.id</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Judul Penelitian</span>
+                <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug">
+                  “Pengembangan Media Edukasi Berbasis Web Pertolongan Pertama Cedera Muskuloskeletal Ringan Metode RICE &amp; Prinsip HARM pada Siswa SMK”
+                </h4>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                <div class="p-4 rounded-2xl bg-white dark:bg-surface-elevatedDark/70 border border-slate-200/80 dark:border-slate-700/70">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Program Studi / Fakultas</p>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mt-1">
+                    Program Studi Pendidikan Jasmani / Keperawatan / Kesehatan Masyarakat
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white dark:bg-surface-elevatedDark/70 border border-slate-200/80 dark:border-slate-700/70">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Universitas / Institusi</p>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mt-1">
+                    [Nama Universitas / Perguruan Tinggi Peneliti]
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white dark:bg-surface-elevatedDark/70 border border-slate-200/80 dark:border-slate-700/70">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Dosen Pembimbing</p>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mt-1">
+                    [Nama Lengkap Dosen Pembimbing &amp; Gelar]
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white dark:bg-surface-elevatedDark/70 border border-slate-200/80 dark:border-slate-700/70">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sasaran &amp; Lokasi Uji Coba</p>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mt-1">
+                    Siswa SMK &amp; Unit Kesehatan Sekolah (UKS)
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-500 dark:text-slate-400">
+                <span>Acuan Konten: <strong>Pertolongan Pertama Cedera Muskuloskeletal Ringan (RICE &amp; HARM)</strong></span>
+                <a href="/materi" data-route="/materi" class="nav-route-link font-bold text-brand-600 dark:text-brand-400 hover:underline">
+                  Lihat Materi Lengkap &rarr;
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <!-- END PAGE 1 -->
+
+
+    <!-- ===================================================================
+         PAGE 2: LANDING PAGE MATERI LENGKAP
+    ==================================================================== -->
+    <div id="page-materi" class="page-view hidden">
+      
+      <div class="bg-white dark:bg-surface-cardDark border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
+            <a href="/" data-route="/" class="nav-route-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Beranda
+            </a>
+            <span>&gt;</span>
+            <span class="text-brand-600 dark:text-brand-400 font-bold">
+              Materi Lengkap
+            </span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white">
+                Materi Lengkap Pertolongan Pertama Cedera SMK
+              </h1>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1.5 max-w-3xl">
+                Panduan sistematis penanganan awal cedera muskuloskeletal ringan berdasarkan <strong>Metode RICE</strong>, <strong>Prinsip HARM</strong>, dan <strong>Tanda Bahaya Rujukan UKS</strong>.
+              </p>
+            </div>
+            <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 text-xs sm:text-sm font-bold hover:bg-brand-100 dark:hover:bg-brand-900 transition-colors self-start">
+              <span>Tonton Simulasi Video &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 dark:border-slate-800 bg-surface-light/95 dark:bg-surface-dark/95">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-scroll-to="modul-pengantar" class="subnav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-surface-cardDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-colors cursor-pointer">
+                1. Pengantar Cedera SMK
+              </button>
+              <button type="button" data-scroll-to="modul-rice" class="subnav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-surface-cardDark text-brand-700 dark:text-brand-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-colors cursor-pointer">
+                2. Metode RICE
+              </button>
+              <button type="button" data-scroll-to="modul-harm" class="subnav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-surface-cardDark text-danger-600 dark:text-danger-400 border border-slate-200 dark:border-slate-700 hover:border-danger-500 transition-colors cursor-pointer">
+                3. Prinsip HARM
+              </button>
+              <button type="button" data-scroll-to="modul-redflags" class="subnav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-surface-cardDark text-amber-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 hover:border-amber-500 transition-colors cursor-pointer">
+                4. Tanda Bahaya (Red Flags)
+              </button>
+              <button type="button" data-scroll-to="modul-kuis" class="subnav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-surface-cardDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-colors cursor-pointer">
+                5. Kuis Evaluasi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+        <div class="rounded-2xl bg-danger-600 text-white p-5 sm:p-6 shadow-danger-btn flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded">Situasi Darurat Bengkel / Lapangan</span>
+            <h2 class="text-base sm:text-lg font-extrabold mt-1">Panduan Cepat Darurat (Ringkasan 1 Menit)</h2>
+            <p class="text-xs sm:text-sm text-rose-100 mt-0.5">
+              1. Berhenti &amp; amankan (Rest) &bull; 2. Dinginkan &amp; balut (Ice &amp; Compression) &bull; 3. Tinggikan (Elevation) &bull; 4. Cegah HARM &amp; pantau tanda bahaya.
+            </p>
+          </div>
+          <button type="button" class="open-emergency-trigger px-4 py-2.5 rounded-xl bg-white text-danger-700 hover:bg-rose-50 font-extrabold text-xs sm:text-sm shrink-0 transition-colors cursor-pointer">
+            Buka Panduan 1 Menit
+          </button>
+        </div>
+
+        <!-- BAGIAN 1: PENGANTAR -->
+        <section id="modul-pengantar" class="scroll-mt-32 rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-card">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-extrabold uppercase">Bagian 1</span>
+            <span class="text-xs font-semibold text-slate-400">Dasar Pemahaman Klinis</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white">
+            Pengantar: Cedera Muskuloskeletal Ringan di Lingkungan SMK
+          </h2>
+
+          <div class="mt-5 p-5 rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/70 border-l-4 border-brand-600">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-400">
+              Pengertian Cedera Muskuloskeletal Ringan
+            </h3>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 mt-1.5 leading-relaxed">
+              Cedera pada sistem <strong>otot, tendon, ligamen, atau jaringan lunak</strong> di sekitar sendi dan tulang yang bersifat ringan pada tahap awal.
+            </p>
+          </div>
+
+          <div class="mt-8">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-4">
+              3 Jenis Cedera Utama yang Sering Dialami Siswa SMK
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300">Ligamen Sendi</span>
+                  <h4 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3">Keseleo (Sprain)</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                    Peregangan atau robekan ringan pada <strong>ligamen</strong> (jaringan penghubung antartulang di sekitar sendi).
+                  </p>
+                </div>
+                <p class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
+                  <strong class="text-slate-800 dark:text-slate-200">Contoh SMK:</strong> Pergelangan kaki terkilir saat praktik atau berolahraga.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">Otot &amp; Tendon</span>
+                  <h4 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3">Otot Ketarik / Tegang (Strain)</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                    Peregangan atau tarikan berlebih pada <strong>otot maupun tendon</strong> (penghubung otot ke tulang).
+                  </p>
+                </div>
+                <p class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
+                  <strong class="text-slate-800 dark:text-slate-200">Contoh SMK:</strong> Otot paha atau betis ketarik saat mengangkat beban atau beraktivitas fisik.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Jaringan Lunak</span>
+                  <h4 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3">Memar / Benturan Ringan</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                    Perubahan warna kulit atau pembengkakan ringan akibat <strong>benturan tumpul</strong> pada jaringan lunak di bawah kulit.
+                  </p>
+                </div>
+                <p class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
+                  <strong class="text-slate-800 dark:text-slate-200">Contoh SMK:</strong> Terbentur peralatan bengkel atau kontak fisik saat olahraga.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 rounded-2xl bg-brand-50/80 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800/80 p-5 sm:p-6">
+            <h4 class="text-sm sm:text-base font-extrabold text-brand-900 dark:text-brand-200">
+              Relevansi bagi Siswa SMK
+            </h4>
+            <p class="text-xs sm:text-sm text-brand-800 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Aktivitas <strong>praktik bengkel</strong>, <strong>mengangkat komponen atau peralatan</strong>, <strong>berdiri dalam waktu lama</strong>, serta kegiatan <strong>olahraga</strong> meningkatkan risiko terjadinya cedera ringan sehingga penanganan awal yang tepat sangat diperlukan.
+            </p>
+          </div>
+        </section>
+
+        <!-- BAGIAN 2: METODE RICE -->
+        <section id="modul-rice" class="scroll-mt-32 rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="px-3 py-1 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-extrabold uppercase">Bagian 2</span>
+                <span class="text-xs font-semibold text-slate-400">Langkah Pertolongan Pertama</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white">
+                Metode RICE: 4 Langkah Pertolongan Pertama
+              </h2>
+            </div>
+
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-surface-elevatedDark p-1 border border-slate-200 dark:border-slate-700 self-start">
+              <button type="button" id="rice-mode-tab" class="px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                Mode Tab
+              </button>
+              <button type="button" id="rice-mode-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                Lihat Semua (4)
+              </button>
+            </div>
+          </div>
+
+          <div id="rice-tabs-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <button type="button" data-rice="R" class="rice-tab-btn p-4 rounded-2xl border-2 text-left transition-all cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-extrabold">R</span>
+                <span class="font-mono text-[11px] font-bold opacity-80">01</span>
+              </div>
+              <p class="text-sm font-bold mt-1">Rest (Istirahat)</p>
+            </button>
+
+            <button type="button" data-rice="I" class="rice-tab-btn p-4 rounded-2xl border-2 text-left transition-all cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-extrabold">I</span>
+                <span class="font-mono text-[11px] font-bold opacity-80">02</span>
+              </div>
+              <p class="text-sm font-bold mt-1">Ice (Kompres Dingin)</p>
+            </button>
+
+            <button type="button" data-rice="C" class="rice-tab-btn p-4 rounded-2xl border-2 text-left transition-all cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-extrabold">C</span>
+                <span class="font-mono text-[11px] font-bold opacity-80">03</span>
+              </div>
+              <p class="text-sm font-bold mt-1">Compression (Balut)</p>
+            </button>
+
+            <button type="button" data-rice="E" class="rice-tab-btn p-4 rounded-2xl border-2 text-left transition-all cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-extrabold">E</span>
+                <span class="font-mono text-[11px] font-bold opacity-80">04</span>
+              </div>
+              <p class="text-sm font-bold mt-1">Elevation (Tinggikan)</p>
+            </button>
+          </div>
+
+          <div id="rice-panels-container" class="space-y-5"></div>
+        </section>
+
+        <!-- BAGIAN 3: PRINSIP HARM -->
+        <section id="modul-harm" class="scroll-mt-32 rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-card">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="px-3 py-1 rounded-lg bg-danger-100 dark:bg-danger-950 text-danger-700 dark:text-danger-300 text-xs font-extrabold uppercase">Bagian 3</span>
+            <span class="text-xs font-semibold text-slate-400">Hal yang Dihindari pada Fase Awal</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white">
+            Prinsip HARM: 4 Hal yang Wajib Dihindari pada Fase Awal
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+            Hindari empat tindakan berikut pada fase awal cedera ringan karena dapat memperparah aliran darah berlebih, perdarahan mikro, maupun cedera ulang.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-7">
+            <div class="rounded-2xl bg-danger-50/60 dark:bg-danger-950/30 border border-danger-200/90 dark:border-danger-800/70 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-11 h-11 rounded-xl bg-danger-600 text-white font-extrabold text-xl flex items-center justify-center">H</span>
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-danger-600 dark:text-danger-400">Dilarang Fase Awal</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Heat (Panas / Kompres Panas)</h3>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mt-2">
+                  Menghindari kompres hangat, koyo panas, atau balsem penghangat pada cedera akut awal karena dapat <strong>meningkatkan aliran darah berlebih ke area cedera dan memperparah bengkak</strong>.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-danger-200/70 dark:border-danger-800/60 text-xs text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-950/40 p-3 rounded-xl">
+                <strong>Kapan ke UKS/RS:</strong> Segera bawa ke UKS atau fasilitas kesehatan bila bengkak makin membesar atau nyeri tidak kunjung reda.
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-danger-50/60 dark:bg-danger-950/30 border border-danger-200/90 dark:border-danger-800/70 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-11 h-11 rounded-xl bg-danger-600 text-white font-extrabold text-xl flex items-center justify-center">A</span>
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-danger-600 dark:text-danger-400">Dilarang Fase Awal</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Alcohol (Alkohol)</h3>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mt-2">
+                  Menghindari penggunaan alkohol atau baluran beralkohol pada cedera baru karena dapat <strong>memicu pelebaran pembuluh darah/iritasi jaringan</strong> dan menghambat proses pemulihan awal yang tepat.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-danger-200/70 dark:border-danger-800/60 text-xs text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-950/40 p-3 rounded-xl">
+                <strong>Kapan ke UKS/RS:</strong> Lapor petugas UKS atau tenaga kesehatan jika muncul reaksi kulit atau nyeri semakin kuat.
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-danger-50/60 dark:bg-danger-950/30 border border-danger-200/90 dark:border-danger-800/70 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-11 h-11 rounded-xl bg-danger-600 text-white font-extrabold text-xl flex items-center justify-center">R</span>
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-danger-600 dark:text-danger-400">Dilarang Fase Awal</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Running / Re-injury (Lanjut Aktivitas)</h3>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mt-2">
+                  Menghindari lari, melompat, atau langsung kembali beraktivitas berat/praktik sebelum kondisi aman karena berisiko <strong>memperparah robekan jaringan atau memicu cedera ulang</strong>.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-danger-200/70 dark:border-danger-800/60 text-xs text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-950/40 p-3 rounded-xl">
+                <strong>Kapan ke UKS/RS:</strong> Segera hentikan aktivitas dan rujuk ke UKS/fasilitas kesehatan jika tidak mampu menumpu atau gerak terbatas.
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-danger-50/60 dark:bg-danger-950/30 border border-danger-200/90 dark:border-danger-800/70 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-11 h-11 rounded-xl bg-danger-600 text-white font-extrabold text-xl flex items-center justify-center">M</span>
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-danger-600 dark:text-danger-400">Dilarang Fase Awal</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Massage (Pijat / Urut)</h3>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mt-2">
+                  Menghindari langsung memijat atau mengurut bagian yang baru mengalami cedera ringan pada fase awal karena berisiko <strong>memperparah perdarahan mikro/kecil dan pembengkakan jaringan</strong>.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-danger-200/70 dark:border-danger-800/60 text-xs text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-950/40 p-3 rounded-xl">
+                <strong>Kapan ke UKS/RS:</strong> Segera periksakan ke UKS atau fasilitas kesehatan jika nyeri bertambah, bengkak hebat, atau muncul tanda bahaya.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 4: TANDA BAHAYA (RED FLAGS) -->
+        <section id="modul-redflags" class="scroll-mt-32 rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-card">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold uppercase">Bagian 4</span>
+                <span class="text-xs font-semibold text-slate-400">Triase Rujukan UKS</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white">
+                Tanda Bahaya (Red Flags): Kapan Harus ke UKS / Fasilitas Kesehatan?
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Centang kondisi yang ditemukan pada korban untuk mengevaluasi urgensi rujukan ke petugas UKS, guru pendamping, atau fasilitas kesehatan terdekat.
+              </p>
+            </div>
+            <button type="button" id="reset-redflags-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-surface-elevatedDark hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 self-start cursor-pointer">
+              Reset Checklist
+            </button>
+          </div>
+
+          <div class="space-y-3" id="redflags-checklist">
+            <label class="redflag-row flex items-center gap-4 p-4 rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 hover:border-danger-400 transition-all cursor-pointer select-none">
+              <input type="checkbox" class="redflag-check w-5 h-5 rounded accent-danger-600 cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+                1. Nyeri terasa sangat hebat atau semakin memburuk.
+              </span>
+            </label>
+
+            <label class="redflag-row flex items-center gap-4 p-4 rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 hover:border-danger-400 transition-all cursor-pointer select-none">
+              <input type="checkbox" class="redflag-check w-5 h-5 rounded accent-danger-600 cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+                2. Bengkak, memar, atau perubahan warna kulit meluas dengan cepat.
+              </span>
+            </label>
+
+            <label class="redflag-row flex items-center gap-4 p-4 rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 hover:border-danger-400 transition-all cursor-pointer select-none">
+              <input type="checkbox" class="redflag-check w-5 h-5 rounded accent-danger-600 cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+                3. Bagian tubuh tampak berubah bentuk (deformitas) atau tidak mampu menumpu berat badan/digerakkan sama sekali.
+              </span>
+            </label>
+
+            <label class="redflag-row flex items-center gap-4 p-4 rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 hover:border-danger-400 transition-all cursor-pointer select-none">
+              <input type="checkbox" class="redflag-check w-5 h-5 rounded accent-danger-600 cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+                4. Muncul mati rasa, kesemutan berat, dingin berlebihan, atau perubahan warna pucat/kebiruan pada area sekitar cedera.
+              </span>
+            </label>
+
+            <label class="redflag-row flex items-center gap-4 p-4 rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 hover:border-danger-400 transition-all cursor-pointer select-none">
+              <input type="checkbox" class="redflag-check w-5 h-5 rounded accent-danger-600 cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+                5. Kondisi tidak membaik atau justru makin mengganggu setelah pertolongan awal.
+              </span>
+            </label>
+          </div>
+
+          <div id="redflags-result-box" class="mt-6 p-5 rounded-2xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 transition-all">
+            <div class="flex items-start gap-3">
+              <div id="redflags-icon" class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 font-extrabold text-sm">
+                OK
+              </div>
+              <div>
+                <h4 id="redflags-title" class="text-sm sm:text-base font-extrabold text-brand-900 dark:text-brand-200">
+                  Belum Ada Tanda Bahaya Dipilih (0/5)
+                </h4>
+                <p id="redflags-desc" class="text-xs sm:text-sm text-brand-800 dark:text-slate-300 mt-1">
+                  Jika tidak ditemukan tanda bahaya di atas, lanjutkan pemantauan berkala dengan protokol RICE dan hindari prinsip HARM. Apabila ragu, konsultasikan ke petugas UKS.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 5: MINI KUIS EVALUASI MANDIRI -->
+        <section id="modul-kuis" class="scroll-mt-32 rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="px-3 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold uppercase">Bagian 5 • Evaluasi</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-2">
+                Mini Kuis Evaluasi Mandiri Siswa SMK
+              </h2>
+            </div>
+            <button type="button" id="reset-quiz-btn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-surface-elevatedDark hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 self-start cursor-pointer">
+              Ulangi Kuis
+            </button>
+          </div>
+
+          <div id="quiz-container" class="space-y-6"></div>
+
+          <div id="quiz-summary" class="hidden mt-6 p-5 rounded-2xl bg-brand-600 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-100">Hasil Evaluasi Mandiri</p>
+              <h3 id="quiz-score-text" class="text-lg sm:text-xl font-extrabold mt-0.5">Skor Anda: 3 / 3</h3>
+              <p id="quiz-feedback-text" class="text-xs sm:text-sm text-brand-100 mt-1"></p>
+            </div>
+            <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link px-4 py-2.5 rounded-xl bg-white text-brand-700 font-extrabold text-xs sm:text-sm shrink-0 hover:bg-brand-50 transition-colors">
+              Lanjut ke Video Edukatif &rarr;
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+    <!-- END PAGE 2 -->
+
+
+    <!-- ===================================================================
+         PAGE 3: LANDING PAGE VIDEO EDUKATIF (SINGLE FEATURED VIDEO)
+    ==================================================================== -->
+    <div id="page-video" class="page-view hidden">
+      
+      <div class="bg-white dark:bg-surface-cardDark border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
+            <a href="/" data-route="/" class="nav-route-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Beranda
+            </a>
+            <span>&gt;</span>
+            <span class="text-brand-600 dark:text-brand-400 font-bold">
+              Video Edukatif
+            </span>
+          </nav>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Video Edukatif Pertolongan Pertama SMK
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1.5 max-w-3xl">
+            Simulasi visual terpadu untuk membantu siswa SMK dan petugas UKS memahami praktik Metode RICE, bahaya Prinsip HARM, serta prosedur rujukan darurat.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="space-y-6" id="featured-player-anchor">
+          
+          <div class="rounded-3xl bg-slate-950 border border-slate-800 overflow-hidden shadow-card-dark">
+            <div id="video-stage" class="relative aspect-video bg-gradient-to-br from-slate-900 via-brand-950 to-slate-950 flex flex-col justify-between p-5 sm:p-8 select-none overflow-hidden">
+              <div class="flex items-center justify-between gap-2 z-10">
+                <span id="player-stage-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-300 text-[11px] font-bold">
+                  Video Edukatif Terpadu • SMK &amp; UKS
+                </span>
+                <span id="player-chapter-pill" class="px-3 py-1 rounded-full bg-black/50 text-slate-300 text-[11px] font-mono">
+                  Bab 1/4
+                </span>
+              </div>
+
+              <div class="my-auto py-3 text-center max-w-2xl mx-auto z-10 space-y-3">
+                <div id="player-visual-icon" class="w-16 h-16 mx-auto rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-brand-300"></div>
+                <h3 id="player-slide-title" class="text-lg sm:text-2xl font-extrabold text-white leading-snug">
+                  Panduan Lengkap Pertolongan Pertama Cedera Ringan SMK
+                </h3>
+                <p id="player-slide-caption" class="text-xs sm:text-sm text-slate-200 bg-black/50 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-white/10 leading-relaxed">
+                  “Praktik bengkel, mengangkat komponen berat, berdiri lama, dan olahraga meningkatkan risiko cedera ringan pada siswa SMK.”
+                </p>
+              </div>
+
+              <button type="button" id="player-center-play" aria-label="Putar Video" class="absolute inset-0 z-20 flex items-center justify-center bg-black/25 hover:bg-black/15 transition-colors cursor-pointer">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-primary-btn flex items-center justify-center transition-transform hover:scale-105">
+                  <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                  </svg>
+                </div>
+              </button>
+            </div>
+
+            <div class="bg-slate-900 px-4 sm:px-6 py-3.5 border-t border-slate-800 space-y-2.5">
+              <input type="range" id="player-scrubber" min="0" max="100" value="0" aria-label="Garis Waktu Video" class="video-scrubber w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer" />
+
+              <div class="flex items-center justify-between gap-2 text-slate-200">
+                <div class="flex items-center gap-3">
+                  <button type="button" id="player-play-toggle" class="p-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white transition-colors cursor-pointer" aria-label="Putar atau Jeda">
+                    <svg id="btn-icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                    </svg>
+                    <svg id="btn-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                  <span id="player-timecode" class="text-xs font-mono text-slate-300">00:00 / 05:30</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button type="button" id="player-caption-toggle" class="px-2.5 py-1 rounded-lg bg-brand-950 text-brand-300 border border-brand-800 text-[11px] font-bold cursor-pointer">
+                    CC: ON
+                  </button>
+                  <button type="button" id="player-speed-toggle" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono font-bold cursor-pointer">
+                    1.0x
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 p-5 shadow-card">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+              Chapter Timestamp Materi (Klik untuk Lompat Bagian)
+            </h3>
+            <div id="player-chapters-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="active-video-category-label" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
+                Modul Visual Lengkap • RICE &amp; HARM
+              </span>
+              <span id="active-video-duration-label" class="text-xs font-mono font-semibold text-slate-500">
+                Durasi: 05:30
+              </span>
+            </div>
+
+            <h2 id="active-video-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              Panduan Lengkap Pertolongan Pertama Cedera Ringan SMK (Metode RICE &amp; Prinsip HARM)
+            </h2>
+
+            <p id="active-video-description" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/60 border border-slate-200/70 dark:border-slate-700/70">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2.5">
+                Ringkasan Poin Kunci Video:
+              </h4>
+              <ul id="active-video-keypoints" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></ul>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <a id="active-video-materi-link" href="/materi" data-route="/materi" data-target="modul-pengantar" class="nav-route-link inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-primary-btn transition-all">
+                <span>Baca Detail di Halaman Materi &rarr;</span>
+              </a>
+              <button type="button" class="open-emergency-trigger text-xs font-bold text-danger-600 dark:text-danger-400 hover:underline cursor-pointer">
+                Buka Panduan Darurat 1 Menit &rarr;
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- END PAGE 3 -->
+
+  </main>
+
+  <!-- =====================================================================
+       HIGH-CONTRAST EMERGENCY 1-MINUTE PROTOCOL MODAL
+  ====================================================================== -->
+  <div id="emergency-modal" role="dialog" aria-modal="true" aria-labelledby="emergency-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="bg-danger-600 text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest bg-black/25 px-2 py-0.5 rounded">Protokol Cepat UKS &amp; Bengkel</span>
+          <h3 id="emergency-modal-title" class="text-lg sm:text-xl font-extrabold mt-1">
+            Panduan Cepat Darurat (1 Menit)
+          </h3>
+        </div>
+        <button type="button" id="close-emergency-btn" aria-label="Tutup Modal" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-3.5 max-h-[75vh] overflow-y-auto bg-white dark:bg-surface-cardDark">
+        <div class="p-4 rounded-2xl bg-brand-50 dark:bg-surface-elevatedDark border border-brand-200/80 dark:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase text-brand-700 dark:text-brand-300">Langkah 1 • Rest</span>
+            <span class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">0–15 Detik</span>
+          </div>
+          <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-1">Berhenti dan Amankan</h4>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
+            Hentikan aktivitas praktik bengkel/olahraga segera dan hindari memaksakan gerak pada bagian tubuh yang nyeri.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-brand-50 dark:bg-surface-elevatedDark border border-brand-200/80 dark:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase text-brand-700 dark:text-brand-300">Langkah 2 • Ice &amp; Compression</span>
+            <span class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">15–35 Detik</span>
+          </div>
+          <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-1">Dinginkan dan Balut</h4>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
+            Berikan kompres dingin terbalut kain/handuk bersih (jangan tempel es langsung ke kulit), lalu balut elastis secukupnya tanpa terlalu ketat.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-brand-50 dark:bg-surface-elevatedDark border border-brand-200/80 dark:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase text-brand-700 dark:text-brand-300">Langkah 3 • Elevation</span>
+            <span class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">35–45 Detik</span>
+          </div>
+          <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-1">Tinggikan Bagian Cedera</h4>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
+            Ganjal bagian tubuh yang cedera dengan bantal atau penyangga nyaman saat istirahat (upayakan lebih tinggi dari posisi jantung).
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-danger-50 dark:bg-danger-950/60 border border-danger-200 dark:border-danger-800">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase text-danger-700 dark:text-danger-300">Langkah 4 • Cegah HARM &amp; Pantau</span>
+            <span class="font-mono text-xs font-bold text-danger-600 dark:text-danger-300">45–60 Detik</span>
+          </div>
+          <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-1">Hindari HARM &amp; Cek Tanda Bahaya</h4>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
+            Jangan dipijat/diurut atau diberi kompres/balsem panas di fase awal. Jika muncul nyeri hebat, deformitas, mati rasa, atau jari pucat/kebiruan, <strong class="text-slate-900 dark:text-white">segera bawa ke UKS atau fasilitas kesehatan!</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-light dark:bg-surface-elevatedDark border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <a href="/materi" data-route="/materi" data-target="modul-redflags" id="modal-to-redflags" class="nav-route-link text-xs sm:text-sm font-bold text-danger-600 dark:text-danger-400 hover:underline">
+          Buka Checklist Red Flags UKS &rarr;
+        </a>
+        <button type="button" id="close-emergency-footer-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs sm:text-sm cursor-pointer">
+          Mengerti &amp; Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xl border border-slate-700">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-400"></span>
+    <span id="toast-message">Tersalin ke papan klip!</span>
+  </div>
+
+  <!-- =====================================================================
+       CLEAN 3-COLUMN FOOTER
+  ====================================================================== -->
+  <footer class="bg-white dark:bg-surface-cardDark border-t border-slate-200 dark:border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 sm:pt-14 sm:pb-10">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10">
+        
+        <div class="md:col-span-2 lg:col-span-5 space-y-4">
+          <a href="/" data-route="/" class="nav-route-link inline-flex items-center gap-3 group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-primary-btn">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <span class="font-extrabold text-lg text-slate-900 dark:text-white">
+              RICE<span class="text-brand-600 dark:text-brand-400">·</span>HARM Care
+            </span>
+          </a>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
+            Media edukasi penelitian pertolongan pertama cedera muskuloskeletal ringan (Metode RICE &amp; Prinsip HARM) untuk siswa SMK dan petugas Unit Kesehatan Sekolah.
+          </p>
+
+          <div class="p-3.5 rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/70 border border-slate-200/90 dark:border-slate-700/80 text-xs text-slate-600 dark:text-slate-300 max-w-md">
+            Bersifat edukatif untuk pembelajaran K3 &amp; UKS SMK, tidak menggantikan diagnosis tenaga medis profesional.
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+            Navigasi Halaman
+          </h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm font-semibold">
+            <li>
+              <a href="/" data-route="/" class="nav-route-link text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                Beranda
+              </a>
+            </li>
+            <li>
+              <a href="/materi" data-route="/materi" class="nav-route-link text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                Materi Lengkap
+              </a>
+            </li>
+            <li>
+              <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                Video Edukatif
+              </a>
+            </li>
+            <li>
+              <button type="button" class="open-emergency-trigger text-danger-600 dark:text-danger-400 hover:underline font-bold cursor-pointer">
+                Panduan Darurat 1 Menit
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 space-y-3.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+            Modul Pembelajaran
+          </h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm font-semibold">
+            <li>
+              <a href="/materi" data-route="/materi" data-target="modul-pengantar" class="nav-route-link text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                Pengantar Cedera SMK
+              </a>
+            </li>
+            <li>
+              <a href="/materi" data-route="/materi" data-target="modul-rice" class="nav-route-link text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                Metode RICE (Rest, Ice, Compression, Elevation)
+              </a>
+            </li>
+            <li>
+              <a href="/materi" data-route="/materi" data-target="modul-harm" class="nav-route-link text-slate-600 dark:text-slate-400 hover:text-danger-600 dark:hover:text-danger-400 transition-colors">
+                Prinsip HARM (Hal yang Dihindari)
+              </a>
+            </li>
+            <li>
+              <a href="/materi" data-route="/materi" data-target="modul-redflags" class="nav-route-link text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+                Tanda Bahaya (Red Flags)
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <p class="font-semibold text-slate-700 dark:text-slate-300">
+          &copy; 2026 RICE<span class="text-brand-600 dark:text-brand-400">·</span>HARM Care &middot; webpeneliti.web.id
+        </p>
+        <p>Media Edukasi Penelitian Kesehatan &amp; Keselamatan Kerja SMK</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC (HISTORY API ROUTER, RICE/HARM DATA, VIDEO SIMULATOR,
+       QUIZ ENGINE, THEME & EMERGENCY MODAL)
+  ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const RICE_DATA = [
+        {
+          letter: 'R',
+          title: 'Rest (Istirahat)',
+          badge: 'Langkah 1 • Proteksi Awal',
+          arti: 'Mengistirahatkan bagian tubuh yang mengalami cedera.',
+          cara: 'Segera hentikan aktivitas praktik, kerja bengkel, atau olahraga saat terasa nyeri/cedera, lalu kurangi beban pada bagian tubuh tersebut.',
+          perhatian: 'Jangan memaksakan tetap bergerak atau meneruskan pekerjaan hanya karena ingin cepat selesai.'
+        },
+        {
+          letter: 'I',
+          title: 'Ice (Kompres Dingin)',
+          badge: 'Langkah 2 • Kontrol Nyeri & Bengkak',
+          arti: 'Memberikan kompres dingin terbalut pada area cedera.',
+          cara: 'Bungkus es batu atau cold pack menggunakan kain bersih/handuk tipis, lalu tempelkan pada bagian yang cedera secara berkala sesuai anjuran aman.',
+          perhatian: 'Jangan menempelkan es langsung ke kulit karena berisiko memicu iritasi atau kerusakan jaringan kulit.'
+        },
+        {
+          letter: 'C',
+          title: 'Compression (Pembalutan)',
+          badge: 'Langkah 3 • Stabilisasi Ringan',
+          arti: 'Membalut bagian yang cedera secara tepat untuk membantu membatasi pembengkakan.',
+          cara: 'Balut area cedera menggunakan perban elastis secara rapi dan merata (umumnya mulai dari bagian bawah/distal ke arah atas/proksimal) dengan tekanan sedang.',
+          perhatian: 'Balutan tidak boleh terlalu ketat; perhatikan apakah muncul nyeri bertambah, kesemutan, mati rasa, atau ujung jari tampak pucat/kebiruan.'
+        },
+        {
+          letter: 'E',
+          title: 'Elevation (Peninggian)',
+          badge: 'Langkah 4 • Bantuan Gravitasi',
+          arti: 'Meninggikan posisi bagian tubuh yang cedera saat beristirahat.',
+          cara: 'Saat duduk atau berbaring, ganjal bagian tubuh yang cedera (misalnya kaki yang keseleo) dengan bantal atau penyangga yang nyaman.',
+          perhatian: 'Upayakan posisinya lebih tinggi dari ketinggian jantung selama nyaman dan tidak menambah nyeri.'
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          id: 'q1',
+          question: '1. Saat praktik di bengkel SMK, pergelangan kaki teman Anda terkilir (sprain) dan mulai membengkak. Tindakan kompres manakah yang paling tepat sesuai Metode RICE?',
+          options: [
+            'Menempelkan es batu langsung ke kulit agar cepat dingin',
+            'Membungkus es batu/cold pack dengan kain bersih atau handuk tipis sebelum ditempelkan berkala',
+            'Mengoleskan balsem penghangat dan mengompres dengan air hangat'
+          ],
+          correctIndex: 1,
+          explanation: 'Tepat! Pada langkah Ice (I), es batu atau cold pack harus dibungkus kain/handuk bersih agar tidak memicu iritasi atau kerusakan jaringan kulit.'
+        },
+        {
+          id: 'q2',
+          question: '2. Dalam Prinsip HARM, mengapa memijat atau mengurut (Massage) cedera ringan pada fase awal sangat dilarang?',
+          options: [
+            'Karena membuat perban elastis menjadi longgar',
+            'Karena berisiko memperparah perdarahan mikro/kecil dan pembengkakan jaringan',
+            'Karena menurunkan aliran darah ke area cedera'
+          ],
+          correctIndex: 1,
+          explanation: 'Benar! Pijat atau urut dini pada fase akut dapat merusak pembuluh darah kapiler yang sedang cedera sehingga memperparah perdarahan mikro dan pembengkakan.'
+        },
+        {
+          id: 'q3',
+          question: '3. Manakah tanda bahaya (Red Flag) setelah pembalutan elastis yang menandakan balutan terlalu ketat atau perlunya segera ke UKS/Faskes?',
+          options: [
+            'Ujung jari tampak pucat/kebiruan, muncul kesemutan, atau mati rasa',
+            'Bengkak berkurang setelah posisi kaki ditinggikan dengan bantal',
+            'Area kompres terasa sejuk di balik handuk tipis'
+          ],
+          correctIndex: 0,
+          explanation: 'Tepat sekali! Kesemutan, mati rasa, nyeri bertambah, atau ujung jari pucat/kebiruan menandakan gangguan sirkulasi/saraf yang harus segera ditangani.'
+        }
+      ];
+
+      const VIDEOS_DATA = [
+        {
+          id: 'vid-1',
+          moduleLabel: 'Video Edukatif Utama • SMK & UKS',
+          category: 'rice',
+          categoryName: 'Modul Visual Lengkap • RICE & HARM',
+          title: 'Panduan Lengkap Pertolongan Pertama Cedera Ringan SMK (Metode RICE & Prinsip HARM)',
+          duration: '05:30',
+          durationSec: 330,
+          targetMateri: 'modul-pengantar',
+          description: 'Video edukasi terpadu ini memandu siswa SMK dan petugas UKS dalam mengenali cedera muskuloskeletal ringan (Sprain, Strain, Memar) saat praktik bengkel maupun olahraga, mempraktikkan 4 langkah Metode RICE secara benar, menghindari larangan Prinsip HARM, serta mengenali 5 tanda bahaya rujukan medis.',
+          keypoints: [
+            'Mengenali perbedaan Keseleo (Sprain), Otot Ketarik (Strain), dan Memar ringan di lingkungan bengkel/olahraga SMK.',
+            'Mempraktikkan langkah RICE: Rest (hentikan beban), Ice (kompres dingin terbalut kain), Compression (balut distal ke proksimal), dan Elevation (tinggikan melebihi jantung).',
+            'Menghindari Prinsip HARM (Heat, Alcohol, Running/Re-injury, Massage) pada fase awal serta segera merujuk ke UKS jika muncul Red Flags.'
+          ],
+          chapters: [
+            {
+              time: '00:00',
+              percent: 0,
+              label: '00:00 • 1. Cedera SMK',
+              slideTitle: 'Mengenal Cedera Ringan di Bengkel & Lapangan SMK',
+              caption: '“Praktik bengkel, mengangkat komponen berat, berdiri lama, dan olahraga meningkatkan risiko Sprain, Strain, dan Memar pada siswa SMK.”'
+            },
+            {
+              time: '01:20',
+              percent: 24,
+              label: '01:20 • 2. Metode RICE',
+              slideTitle: 'Simulasi 4 Langkah Metode RICE (Rest, Ice, Compression, Elevation)',
+              caption: '“Hentikan aktivitas, kompres dingin terbalut handuk bersih, balut elastis tekanan sedang dari bawah ke atas, dan tinggikan area cedera.”'
+            },
+            {
+              time: '03:05',
+              percent: 56,
+              label: '03:05 • 3. Prinsip HARM',
+              slideTitle: 'Larangan Fase Awal: Prinsip HARM (Heat, Alcohol, Re-injury, Massage)',
+              caption: '“Jangan oleskan balsem/kompres panas, hindari alkohol, jangan paksakan lanjut praktik, dan dilarang memijat/mengurut cedera baru.”'
+            },
+            {
+              time: '04:25',
+              percent: 80,
+              label: '04:25 • 4. Red Flags UKS',
+              slideTitle: 'Tanda Bahaya (Red Flags) & Alur Rujukan ke UKS / Faskes',
+              caption: '“Jika nyeri hebat memburuk, tampak deformitas, mati rasa, atau ujung jari pucat/kebiruan, segera rujuk ke petugas UKS atau fasilitas kesehatan.”'
+            }
+          ]
+        }
+      ];
+
+      let activeRiceLetter = 'R';
+      let riceViewMode = 'tab';
+      let activeVideoId = 'vid-1';
+      let playerTimer = null;
+      let isPlaying = false;
+      let playerProgress = 0;
+      let playbackSpeed = 1.0;
+      let captionsEnabled = true;
+
+      function normalizeRoute(rawPath) {
+        if (!rawPath) return '/';
+        const clean = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+        if (clean === '/materi' || clean === '/video-edukatif' || clean === '/') {
+          return clean;
+        }
+        return '/';
+      }
+
+      function updateNavUI(route) {
+        const pageLabelEl = document.getElementById('live-page-label');
+        if (pageLabelEl) {
+          if (route === '/materi') pageLabelEl.textContent = 'Materi Lengkap';
+          else if (route === '/video-edukatif') pageLabelEl.textContent = 'Video Edukatif';
+          else pageLabelEl.textContent = 'Beranda';
+        }
+
+        document.querySelectorAll('.nav-item').forEach((el) => {
+          const isMatch = el.getAttribute('data-route') === route;
+          if (isMatch) {
+            el.classList.add('bg-white', 'dark:bg-surface-elevatedDark', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm');
+            el.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+          } else {
+            el.classList.remove('bg-white', 'dark:bg-surface-elevatedDark', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm');
+            el.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+          }
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach((el) => {
+          const isMatch = el.getAttribute('data-route') === route;
+          if (isMatch) {
+            el.classList.add('bg-brand-50', 'dark:bg-brand-950/70', 'text-brand-600', 'dark:text-brand-400');
+            el.classList.remove('text-slate-700', 'dark:text-slate-200');
+          } else {
+            el.classList.remove('bg-brand-50', 'dark:bg-brand-950/70', 'text-brand-600', 'dark:text-brand-400');
+            el.classList.add('text-slate-700', 'dark:text-slate-200');
+          }
+        });
+      }
+
+      function navigateTo(rawRoute, options = {}) {
+        const targetRoute = normalizeRoute(rawRoute);
+
+        const mobilePanel = document.getElementById('mobile-menu-panel');
+        const hamOpen = document.getElementById('hamburger-open');
+        const hamClose = document.getElementById('hamburger-close');
+        if (mobilePanel && !mobilePanel.classList.contains('hidden')) {
+          mobilePanel.classList.add('hidden');
+          if (hamOpen) hamOpen.classList.remove('hidden');
+          if (hamClose) hamClose.classList.add('hidden');
+        }
+
+        if (options.pushState !== false) {
+          try {
+            if (window.location.pathname !== targetRoute) {
+              window.history.pushState({ route: targetRoute }, '', targetRoute);
+            }
+          } catch (err) {}
+        }
+
+        const pageHome = document.getElementById('page-home');
+        const pageMateri = document.getElementById('page-materi');
+        const pageVideo = document.getElementById('page-video');
+
+        pageHome.classList.add('hidden');
+        pageMateri.classList.add('hidden');
+        pageVideo.classList.add('hidden');
+
+        if (targetRoute !== '/video-edukatif' && isPlaying) {
+          pauseVideo();
+        }
+
+        if (targetRoute === '/materi') {
+          pageMateri.classList.remove('hidden');
+          document.title = 'Materi Lengkap RICE & HARM — RICE·HARM Care';
+        } else if (targetRoute === '/video-edukatif') {
+          pageVideo.classList.remove('hidden');
+          document.title = 'Video Edukatif — RICE·HARM Care';
+          if (options.videoId) {
+            selectVideo(options.videoId, false);
+          }
+        } else {
+          pageHome.classList.remove('hidden');
+          document.title = 'RICE·HARM Care — Media Edukasi Pertolongan Pertama Cedera Siswa SMK';
+        }
+
+        updateNavUI(targetRoute);
+
+        if (options.targetSection) {
+          requestAnimationFrame(() => {
+            const targetEl = document.getElementById(options.targetSection);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              targetEl.classList.remove('section-highlight');
+              void targetEl.offsetWidth;
+              targetEl.classList.add('section-highlight');
+            }
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function initTheme() {
+        const htmlEl = document.documentElement;
+        const sunIcon = document.getElementById('icon-sun');
+        const moonIcon = document.getElementById('icon-moon');
+
+        function applyTheme(isDark) {
+          if (isDark) {
+            htmlEl.classList.add('dark');
+            if (sunIcon) sunIcon.classList.remove('hidden');
+            if (moonIcon) moonIcon.classList.add('hidden');
+          } else {
+            htmlEl.classList.remove('dark');
+            if (sunIcon) sunIcon.classList.add('hidden');
+            if (moonIcon) moonIcon.classList.remove('hidden');
+          }
+        }
+
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem('riceharm_clinical_theme');
+        } catch (e) {}
+
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const nextDark = !htmlEl.classList.contains('dark');
+            applyTheme(nextDark);
+            try {
+              localStorage.setItem('riceharm_clinical_theme', nextDark ? 'dark' : 'light');
+            } catch (e) {}
+          });
+        }
+      }
+
+      let toastTimeout = null;
+      function showToast(message) {
+        const banner = document.getElementById('toast-banner');
+        const msgEl = document.getElementById('toast-message');
+        if (!banner || !msgEl) return;
+
+        msgEl.textContent = message;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 2800);
+      }
+
+      function copyTextSafely(text) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Disalin: ' + text);
+        } catch (err) {
+          showToast('Email: ' + text);
+        }
+      }
+
+      function initHeroChecklist() {
+        const checkboxes = document.querySelectorAll('.hero-step-check');
+        const statusEl = document.getElementById('hero-checklist-status');
+        const barEl = document.getElementById('hero-checklist-bar');
+        const resetBtn = document.getElementById('reset-hero-checklist');
+
+        function updateStatus() {
+          let checkedCount = 0;
+          checkboxes.forEach((cb) => {
+            const row = cb.closest('.hero-step-item');
+            if (cb.checked) {
+              checkedCount++;
+              if (row) row.classList.add('ring-2', 'ring-brand-500/40');
+            } else {
+              if (row) row.classList.remove('ring-2', 'ring-brand-500/40');
+            }
+          });
+          if (barEl) {
+            barEl.style.width = `${(checkedCount / 4) * 100}%`;
+          }
+          if (statusEl) {
+            statusEl.textContent = checkedCount === 4
+              ? '4 dari 4 langkah selesai! Pantau kondisi korban.'
+              : `${checkedCount} dari 4 langkah selesai`;
+          }
+        }
+
+        checkboxes.forEach((cb) => cb.addEventListener('change', updateStatus));
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            checkboxes.forEach((cb) => { cb.checked = false; });
+            updateStatus();
+          });
+        }
+      }
+
+      function renderRiceSection() {
+        const container = document.getElementById('rice-panels-container');
+        const tabsBar = document.getElementById('rice-tabs-bar');
+        const modeTabBtn = document.getElementById('rice-mode-tab');
+        const modeAllBtn = document.getElementById('rice-mode-all');
+        if (!container) return;
+
+        if (riceViewMode === 'tab') {
+          if (tabsBar) tabsBar.classList.remove('hidden');
+          if (modeTabBtn) {
+            modeTabBtn.classList.add('bg-white', 'dark:bg-surface-cardDark', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm');
+            modeTabBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+          }
+          if (modeAllBtn) {
+            modeAllBtn.classList.remove('bg-white', 'dark:bg-surface-cardDark', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm');
+            modeAllBtn.classList.add('text-slate-600', 'dark:text-slate-400');
+          }
+        } else {
+          if (tabsBar) tabsBar.classList.add('hidden');
+          if (modeAllBtn) {
+            modeAllBtn.classList.add('bg-white', 'dark:bg-surface-cardDark', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm');
+            modeAllBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+          }
+          if (modeTabBtn) {
+            modeTabBtn.classList.remove('bg-white', 'dark:bg-surface-cardDark', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm');
+            modeTabBtn.classList.add('text-slate-600', 'dark:text-slate-400');
+          }
+        }
+
+        document.querySelectorAll('.rice-tab-btn').forEach((btn) => {
+          const isSelected = btn.getAttribute('data-rice') === activeRiceLetter;
+          if (isSelected) {
+            btn.classList.add('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-primary-btn');
+            btn.classList.remove('bg-surface-light', 'dark:bg-surface-elevatedDark/50', 'text-slate-800', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+          } else {
+            btn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-primary-btn');
+            btn.classList.add('bg-surface-light', 'dark:bg-surface-elevatedDark/50', 'text-slate-800', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+          }
+        });
+
+        const itemsToRender = riceViewMode === 'all'
+          ? RICE_DATA
+          : RICE_DATA.filter((item) => item.letter === activeRiceLetter);
+
+        container.innerHTML = itemsToRender.map((item) => `
+          <div class="rounded-2xl bg-surface-light dark:bg-surface-elevatedDark/50 border border-slate-200 dark:border-slate-700/80 p-6 sm:p-7 space-y-5">
+            <div class="flex items-center gap-3.5 border-b border-slate-200/80 dark:border-slate-700/80 pb-4">
+              <span class="w-12 h-12 rounded-2xl bg-brand-600 text-white font-extrabold text-2xl flex items-center justify-center shrink-0">
+                ${item.letter}
+              </span>
+              <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">${item.badge}</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${item.title}</h3>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white dark:bg-surface-cardDark border border-slate-200/80 dark:border-slate-700/70">
+                <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Arti &amp; Tujuan</p>
+                <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1.5 leading-relaxed">
+                  ${item.arti}
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-white dark:bg-surface-cardDark border border-slate-200/80 dark:border-slate-700/70">
+                <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Cara Melakukan</p>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1.5 leading-relaxed">
+                  ${item.cara}
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-800/70">
+                <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Hal yang Perlu Diperhatikan</p>
+                <p class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 mt-1.5 leading-relaxed">
+                  ${item.perhatian}
+                </p>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function initRiceControls() {
+        document.querySelectorAll('.rice-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeRiceLetter = btn.getAttribute('data-rice');
+            renderRiceSection();
+          });
+        });
+
+        const modeTabBtn = document.getElementById('rice-mode-tab');
+        const modeAllBtn = document.getElementById('rice-mode-all');
+        if (modeTabBtn) {
+          modeTabBtn.addEventListener('click', () => {
+            riceViewMode = 'tab';
+            renderRiceSection();
+          });
+        }
+        if (modeAllBtn) {
+          modeAllBtn.addEventListener('click', () => {
+            riceViewMode = 'all';
+            renderRiceSection();
+          });
+        }
+
+        renderRiceSection();
+      }
+
+      function initRedFlagsChecklist() {
+        const checks = document.querySelectorAll('.redflag-check');
+        const resetBtn = document.getElementById('reset-redflags-btn');
+        const resultBox = document.getElementById('redflags-result-box');
+        const iconEl = document.getElementById('redflags-icon');
+        const titleEl = document.getElementById('redflags-title');
+        const descEl = document.getElementById('redflags-desc');
+
+        function evaluateRedFlags() {
+          let count = 0;
+          checks.forEach((cb) => {
+            const row = cb.closest('.redflag-row');
+            if (cb.checked) {
+              count++;
+              if (row) row.classList.add('border-danger-500', 'bg-danger-50/70', 'dark:bg-danger-950/35');
+            } else {
+              if (row) row.classList.remove('border-danger-500', 'bg-danger-50/70', 'dark:bg-danger-950/35');
+            }
+          });
+
+          if (!resultBox || !iconEl || !titleEl || !descEl) return;
+
+          if (count > 0) {
+            resultBox.className = 'mt-6 p-5 rounded-2xl bg-danger-50 dark:bg-danger-950/50 border-2 border-danger-500 transition-all';
+            iconEl.className = 'w-9 h-9 rounded-xl bg-danger-600 text-white flex items-center justify-center shrink-0 font-extrabold text-sm';
+            iconEl.textContent = '!';
+            titleEl.className = 'text-sm sm:text-base font-extrabold text-danger-800 dark:text-danger-300';
+            titleEl.textContent = `PERINGATAN RUJUKAN: ${count} Tanda Bahaya Ditemukan (${count}/5)`;
+            descEl.className = 'text-xs sm:text-sm text-danger-900 dark:text-rose-200 mt-1 font-medium';
+            descEl.textContent = 'Hentikan aktivitas segera, jangan memijat atau memanaskan area cedera, dan segera bawa korban ke petugas UKS, guru pendamping, atau fasilitas kesehatan terdekat!';
+          } else {
+            resultBox.className = 'mt-6 p-5 rounded-2xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 transition-all';
+            iconEl.className = 'w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 font-extrabold text-sm';
+            iconEl.textContent = 'OK';
+            titleEl.className = 'text-sm sm:text-base font-extrabold text-brand-900 dark:text-brand-200';
+            titleEl.textContent = 'Belum Ada Tanda Bahaya Dipilih (0/5)';
+            descEl.className = 'text-xs sm:text-sm text-brand-800 dark:text-slate-300 mt-1';
+            descEl.textContent = 'Jika tidak ditemukan tanda bahaya di atas, lanjutkan pemantauan berkala dengan protokol RICE dan hindari prinsip HARM. Apabila ragu, konsultasikan ke petugas UKS.';
+          }
+        }
+
+        checks.forEach((cb) => cb.addEventListener('change', evaluateRedFlags));
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            checks.forEach((cb) => { cb.checked = false; });
+            evaluateRedFlags();
+          });
+        }
+      }
+
+      let userQuizAnswers = {};
+
+      function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        const summaryBox = document.getElementById('quiz-summary');
+        const scoreText = document.getElementById('quiz-score-text');
+        const feedbackText = document.getElementById('quiz-feedback-text');
+        if (!container) return;
+
+        container.innerHTML = QUIZ_QUESTIONS.map((q) => {
+          const selectedIdx = userQuizAnswers[q.id];
+          const isAnswered = typeof selectedIdx === 'number';
+
+          const optionsHtml = q.options.map((opt, idx) => {
+            let btnClass = 'bg-surface-light dark:bg-surface-elevatedDark/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500';
+            let badgeHtml = `<span class="w-6 h-6 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>`;
+
+            if (isAnswered) {
+              if (idx === q.correctIndex) {
+                btnClass = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
+                badgeHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>`;
+              } else if (idx === selectedIdx) {
+                btnClass = 'bg-danger-50 dark:bg-danger-950/50 border-danger-500 text-danger-900 dark:text-rose-200';
+                badgeHtml = `<span class="w-6 h-6 rounded-full bg-danger-600 text-white flex items-center justify-center text-xs font-bold shrink-0">&#10005;</span>`;
+              } else {
+                btnClass = 'bg-surface-light/60 dark:bg-surface-elevatedDark/25 border-slate-200/60 dark:border-slate-800 text-slate-400';
+              }
+            }
+
+            return `
+              <button type="button" data-qid="${q.id}" data-oidx="${idx}" class="quiz-opt-btn w-full text-left p-3.5 rounded-xl border transition-all flex items-center gap-3 text-xs sm:text-sm cursor-pointer ${btnClass}">
+                ${badgeHtml}
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('');
+
+          const feedbackBanner = isAnswered
+            ? `<div class="mt-3 p-3.5 rounded-xl text-xs sm:text-sm ${selectedIdx === q.correctIndex ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800'}">
+                ${q.explanation}
+              </div>`
+            : '';
+
+          return `
+            <div class="p-5 sm:p-6 rounded-2xl bg-surface-light/60 dark:bg-surface-elevatedDark/30 border border-slate-200/80 dark:border-slate-800 space-y-3">
+              <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${q.question}</p>
+              <div class="space-y-2.5 pt-1">${optionsHtml}</div>
+              ${feedbackBanner}
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const oidx = parseInt(btn.getAttribute('data-oidx'), 10);
+            userQuizAnswers[qid] = oidx;
+            renderQuiz();
+          });
+        });
+
+        const answeredKeys = Object.keys(userQuizAnswers);
+        if (answeredKeys.length === QUIZ_QUESTIONS.length && summaryBox && scoreText && feedbackText) {
+          let score = 0;
+          QUIZ_QUESTIONS.forEach((q) => {
+            if (userQuizAnswers[q.id] === q.correctIndex) score++;
+          });
+          summaryBox.classList.remove('hidden');
+          scoreText.textContent = `Skor Anda: ${score} / ${QUIZ_QUESTIONS.length}`;
+          feedbackText.textContent = score === 3
+            ? 'Sempurna! Pemahaman Anda tentang Metode RICE, Prinsip HARM, dan Red Flags UKS sudah sangat baik.'
+            : 'Bagus! Silakan tinjau kembali penjelasan di atas untuk memperkuat pemahaman pertolongan pertama.';
+        } else if (summaryBox) {
+          summaryBox.classList.add('hidden');
+        }
+      }
+
+      function initQuiz() {
+        const resetBtn = document.getElementById('reset-quiz-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            userQuizAnswers = {};
+            renderQuiz();
+          });
+        }
+        renderQuiz();
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mins = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+
+      function getVideoIconSvg(category) {
+        if (category === 'rice') {
+          return `<svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+        }
+        if (category === 'harm') {
+          return `<svg class="w-8 h-8 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" /></svg>`;
+        }
+        if (category === 'uks') {
+          return `<svg class="w-8 h-8 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
+        }
+        return `<svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>`;
+      }
+
+      function updatePlayerFrame() {
+        const video = VIDEOS_DATA.find((v) => v.id === activeVideoId) || VIDEOS_DATA[0];
+        const scrubber = document.getElementById('player-scrubber');
+        const timecodeEl = document.getElementById('player-timecode');
+        const slideTitleEl = document.getElementById('player-slide-title');
+        const slideCaptionEl = document.getElementById('player-slide-caption');
+        const chapterPillEl = document.getElementById('player-chapter-pill');
+
+        if (scrubber) scrubber.value = Math.round(playerProgress);
+
+        const currentSec = (playerProgress / 100) * video.durationSec;
+        if (timecodeEl) {
+          timecodeEl.textContent = `${formatSeconds(currentSec)} / ${video.duration}`;
+        }
+
+        let activeChapIdx = 0;
+        for (let i = 0; i < video.chapters.length; i++) {
+          if (playerProgress >= video.chapters[i].percent) {
+            activeChapIdx = i;
+          }
+        }
+        const activeChap = video.chapters[activeChapIdx];
+        if (slideTitleEl) slideTitleEl.textContent = activeChap.slideTitle;
+        if (slideCaptionEl) {
+          slideCaptionEl.textContent = activeChap.caption;
+          slideCaptionEl.style.display = captionsEnabled ? 'block' : 'none';
+        }
+        if (chapterPillEl) {
+          chapterPillEl.textContent = `Bab ${activeChapIdx + 1}/${video.chapters.length}`;
+        }
+
+        document.querySelectorAll('.chapter-jump-btn').forEach((btn, idx) => {
+          if (idx === activeChapIdx) {
+            btn.classList.add('border-brand-500', 'bg-brand-50', 'dark:bg-brand-950/60', 'text-brand-700', 'dark:text-brand-300');
+            btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'text-slate-700', 'dark:text-slate-300');
+          } else {
+            btn.classList.remove('border-brand-500', 'bg-brand-50', 'dark:bg-brand-950/60', 'text-brand-700', 'dark:text-brand-300');
+            btn.classList.add('border-slate-200', 'dark:border-slate-700', 'text-slate-700', 'dark:text-slate-300');
+          }
+        });
+      }
+
+      function pauseVideo() {
+        isPlaying = false;
+        const centerPlay = document.getElementById('player-center-play');
+        const iconPlay = document.getElementById('btn-icon-play');
+        const iconPause = document.getElementById('btn-icon-pause');
+        if (centerPlay) centerPlay.classList.remove('hidden');
+        if (iconPlay) iconPlay.classList.remove('hidden');
+        if (iconPause) iconPause.classList.add('hidden');
+        if (playerTimer) {
+          clearInterval(playerTimer);
+          playerTimer = null;
+        }
+      }
+
+      function playVideo() {
+        isPlaying = true;
+        const centerPlay = document.getElementById('player-center-play');
+        const iconPlay = document.getElementById('btn-icon-play');
+        const iconPause = document.getElementById('btn-icon-pause');
+        if (centerPlay) centerPlay.classList.add('hidden');
+        if (iconPlay) iconPlay.classList.add('hidden');
+        if (iconPause) iconPause.classList.remove('hidden');
+
+        if (playerTimer) clearInterval(playerTimer);
+        playerTimer = setInterval(() => {
+          playerProgress += 0.6 * playbackSpeed;
+          if (playerProgress >= 100) {
+            playerProgress = 100;
+            updatePlayerFrame();
+            pauseVideo();
+            playerProgress = 0;
+            return;
+          }
+          updatePlayerFrame();
+        }, 120);
+      }
+
+      function selectVideo(videoId, autoPlay = false) {
+        const video = VIDEOS_DATA.find((v) => v.id === videoId) || VIDEOS_DATA[0];
+        activeVideoId = video.id;
+        pauseVideo();
+        playerProgress = 0;
+
+        const badgeEl = document.getElementById('player-stage-badge');
+        const iconEl = document.getElementById('player-visual-icon');
+        const catLabelEl = document.getElementById('active-video-category-label');
+        const durLabelEl = document.getElementById('active-video-duration-label');
+        const titleEl = document.getElementById('active-video-title');
+        const descEl = document.getElementById('active-video-description');
+        const keypointsEl = document.getElementById('active-video-keypoints');
+        const materiLinkEl = document.getElementById('active-video-materi-link');
+        const chaptersListEl = document.getElementById('player-chapters-list');
+
+        if (badgeEl) badgeEl.textContent = video.moduleLabel;
+        if (iconEl) iconEl.innerHTML = getVideoIconSvg(video.category);
+        if (catLabelEl) catLabelEl.textContent = video.categoryName;
+        if (durLabelEl) durLabelEl.textContent = `Durasi: ${video.duration}`;
+        if (titleEl) titleEl.textContent = video.title;
+        if (descEl) descEl.textContent = video.description;
+        if (materiLinkEl) {
+          materiLinkEl.setAttribute('data-target', video.targetMateri || 'modul-pengantar');
+        }
+
+        if (keypointsEl) {
+          keypointsEl.innerHTML = video.keypoints.map((pt) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+              <span>${pt}</span>
+            </li>
+          `).join('');
+        }
+
+        if (chaptersListEl) {
+          chaptersListEl.innerHTML = video.chapters.map((chap, idx) => `
+            <button type="button" data-chap-percent="${chap.percent}" class="chapter-jump-btn p-3 rounded-xl border text-left transition-all text-xs font-bold cursor-pointer border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-brand-500">
+              <span class="block font-mono text-[11px] opacity-80">Bab ${idx + 1}</span>
+              <span class="block mt-0.5 truncate">${chap.label}</span>
+            </button>
+          `).join('');
+
+          chaptersListEl.querySelectorAll('.chapter-jump-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              playerProgress = parseFloat(btn.getAttribute('data-chap-percent')) || 0;
+              updatePlayerFrame();
+              playVideo();
+            });
+          });
+        }
+
+        updatePlayerFrame();
+        if (autoPlay) playVideo();
+      }
+
+      function initVideoPlayer() {
+        const centerPlay = document.getElementById('player-center-play');
+        const playToggle = document.getElementById('player-play-toggle');
+        const scrubber = document.getElementById('player-scrubber');
+        const captionToggle = document.getElementById('player-caption-toggle');
+        const speedToggle = document.getElementById('player-speed-toggle');
+
+        if (centerPlay) centerPlay.addEventListener('click', () => playVideo());
+        if (playToggle) {
+          playToggle.addEventListener('click', () => {
+            if (isPlaying) pauseVideo();
+            else playVideo();
+          });
+        }
+        if (scrubber) {
+          scrubber.addEventListener('input', (e) => {
+            playerProgress = parseFloat(e.target.value) || 0;
+            updatePlayerFrame();
+          });
+        }
+        if (captionToggle) {
+          captionToggle.addEventListener('click', () => {
+            captionsEnabled = !captionsEnabled;
+            captionToggle.textContent = captionsEnabled ? 'CC: ON' : 'CC: OFF';
+            updatePlayerFrame();
+          });
+        }
+        if (speedToggle) {
+          const speeds = [1.0, 1.25, 1.5];
+          speedToggle.addEventListener('click', () => {
+            const nextIdx = (speeds.indexOf(playbackSpeed) + 1) % speeds.length;
+            playbackSpeed = speeds[nextIdx];
+            speedToggle.textContent = `${playbackSpeed.toFixed(playbackSpeed === 1 ? 1 : 2)}x`;
+          });
+        }
+
+        selectVideo('vid-1', false);
+      }
+
+      function initGlobalInteractions() {
+        document.addEventListener('click', (e) => {
+          const link = e.target.closest('.nav-route-link');
+          if (!link) return;
+          e.preventDefault();
+          const route = link.getAttribute('data-route') || '/';
+          const targetSection = link.getAttribute('data-target') || null;
+          const videoId = link.getAttribute('data-video-id') || null;
+
+          const emModal = document.getElementById('emergency-modal');
+          if (emModal && !emModal.classList.contains('hidden')) {
+            emModal.classList.add('hidden');
+            emModal.classList.remove('flex');
+          }
+
+          navigateTo(route, { targetSection, videoId });
+        });
+
+        window.addEventListener('popstate', () => {
+          navigateTo(window.location.pathname, { pushState: false });
+        });
+
+        document.querySelectorAll('.subnav-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const targetId = pill.getAttribute('data-scroll-to');
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              targetEl.classList.remove('section-highlight');
+              void targetEl.offsetWidth;
+              targetEl.classList.add('section-highlight');
+            }
+          });
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobilePanel = document.getElementById('mobile-menu-panel');
+        const hamOpen = document.getElementById('hamburger-open');
+        const hamClose = document.getElementById('hamburger-close');
+        if (mobileBtn && mobilePanel) {
+          mobileBtn.addEventListener('click', () => {
+            const isHidden = mobilePanel.classList.toggle('hidden');
+            mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+            if (hamOpen) hamOpen.classList.toggle('hidden', !isHidden);
+            if (hamClose) hamClose.classList.toggle('hidden', isHidden);
+          });
+        }
+
+        const emModal = document.getElementById('emergency-modal');
+        const openEmBtn = document.getElementById('open-emergency-btn');
+        const closeEmBtn = document.getElementById('close-emergency-btn');
+        const closeEmFooterBtn = document.getElementById('close-emergency-footer-btn');
+
+        function openEmergencyModal() {
+          if (!emModal) return;
+          emModal.classList.remove('hidden');
+          emModal.classList.add('flex');
+        }
+
+        function closeEmergencyModal() {
+          if (!emModal) return;
+          emModal.classList.add('hidden');
+          emModal.classList.remove('flex');
+        }
+
+        if (openEmBtn) openEmBtn.addEventListener('click', openEmergencyModal);
+        document.querySelectorAll('.open-emergency-trigger').forEach((btn) => {
+          btn.addEventListener('click', openEmergencyModal);
+        });
+        if (closeEmBtn) closeEmBtn.addEventListener('click', closeEmergencyModal);
+        if (closeEmFooterBtn) closeEmFooterBtn.addEventListener('click', closeEmergencyModal);
+        if (emModal) {
+          emModal.addEventListener('click', (e) => {
+            if (e.target === emModal) closeEmergencyModal();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeEmergencyModal();
+        });
+
+        const copyEmailBtn = document.getElementById('copy-researcher-email');
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', () => {
+            const email = copyEmailBtn.getAttribute('data-email') || 'peneliti@webpeneliti.web.id';
+            copyTextSafely(email);
+          });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        initHeroChecklist();
+        initRiceControls();
+        initRedFlagsChecklist();
+        initQuiz();
+        initVideoPlayer();
+        initGlobalInteractions();
+        navigateTo(window.location.pathname, { pushState: false });
+      });
+    })();
+  </script>
+
+  <!-- Sinkronisasi Data Dinamis dengan Backend & Panel Admin -->
+  <script src="/assets/public-sync.js"></script>
+</body>
+</html>
