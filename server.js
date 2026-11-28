@@ -24,7 +24,7 @@ if (!adminEmail || adminPassword.length < 12) {
 }
 
 const databaseUrl = process.env.TURSO_DATABASE_URL;
-const databaseToken = process.env.TURSO_AUTH_TOKEN;
+const databaseToken = process.env.TURSO_AUTH_TOKEN || process.env.TURSO_DATABASE_TURSO_AUTH_TOKEN;
 if (!databaseUrl || !databaseToken) throw new Error('TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN wajib diatur. Buat database Turso dan hubungkan ke project Vercel.');
 const db = createClient({ url: databaseUrl, authToken: databaseToken });
 const q = (sql) => ({
