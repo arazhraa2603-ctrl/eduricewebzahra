@@ -1,0 +1,45 @@
+{
+  "profile": {
+    "name": "[Nama Lengkap Peneliti]",
+    "studentId": "[Nomor Induk Mahasiswa]",
+    "email": "peneliti@webpeneliti.web.id",
+    "researchTitle": "Pengembangan Media Edukasi Berbasis Web Pertolongan Pertama Cedera Muskuloskeletal Ringan Metode RICE & Prinsip HARM pada Siswa SMK",
+    "program": "Program Studi Pendidikan Jasmani / Keperawatan / Kesehatan Masyarakat",
+    "institution": "[Nama Universitas / Perguruan Tinggi Peneliti]",
+    "advisor": "[Nama Lengkap Dosen Pembimbing & Gelar]",
+    "audience": "Siswa SMK & Unit Kesehatan Sekolah (UKS)"
+  },
+  "materials": [
+    {"id":"rice-rest","type":"rice","letter":"R","title":"Rest (Istirahat)","badge":"Langkah 1 • Proteksi Awal","arti":"Mengistirahatkan bagian tubuh yang mengalami cedera.","cara":"Segera hentikan aktivitas praktik, kerja bengkel, atau olahraga saat terasa nyeri/cedera, lalu kurangi beban pada bagian tubuh tersebut.","perhatian":"Jangan memaksakan tetap bergerak atau meneruskan pekerjaan hanya karena ingin cepat selesai."},
+    {"id":"rice-ice","type":"rice","letter":"I","title":"Ice (Kompres Dingin)","badge":"Langkah 2 • Kontrol Nyeri & Bengkak","arti":"Memberikan kompres dingin terbalut pada area cedera.","cara":"Bungkus es batu atau cold pack menggunakan kain bersih/handuk tipis, lalu tempelkan pada bagian yang cedera secara berkala sesuai anjuran aman.","perhatian":"Jangan menempelkan es langsung ke kulit karena berisiko memicu iritasi atau kerusakan jaringan kulit."},
+    {"id":"rice-compression","type":"rice","letter":"C","title":"Compression (Pembalutan)","badge":"Langkah 3 • Stabilisasi Ringan","arti":"Membalut bagian yang cedera secara tepat untuk membantu membatasi pembengkakan.","cara":"Balut area cedera menggunakan perban elastis secara rapi dan merata (umumnya mulai dari bagian bawah/distal ke arah atas/proksimal) dengan tekanan sedang.","perhatian":"Balutan tidak boleh terlalu ketat; perhatikan nyeri bertambah, kesemutan, mati rasa, atau ujung jari tampak pucat/kebiruan."},
+    {"id":"rice-elevation","type":"rice","letter":"E","title":"Elevation (Peninggian)","badge":"Langkah 4 • Bantuan Gravitasi","arti":"Meninggikan posisi bagian tubuh yang cedera saat beristirahat.","cara":"Saat duduk atau berbaring, ganjal bagian tubuh yang cedera (misalnya kaki yang keseleo) dengan bantal atau penyangga yang nyaman.","perhatian":"Upayakan posisinya lebih tinggi dari ketinggian jantung selama nyaman dan tidak menambah nyeri."},
+    {"id":"harm-heat","type":"harm","letter":"H","title":"Heat (Panas / Kompres Panas)","badge":"Dilarang • Fase Akut","arti":"Menghindari kompres hangat, koyo panas, atau balsem penghangat pada cedera akut awal.","cara":"Hindari panas pada cedera baru karena dapat meningkatkan aliran darah berlebih ke area cedera dan memperparah bengkak.","perhatian":"Bawa ke UKS atau fasilitas kesehatan bila bengkak makin membesar atau nyeri tidak kunjung reda."},
+    {"id":"harm-alcohol","type":"harm","letter":"A","title":"Alcohol (Alkohol)","badge":"Dilarang • Fase Akut","arti":"Menghindari penggunaan alkohol atau baluran beralkohol pada cedera baru.","cara":"Jangan mengoleskan alkohol pada cedera baru karena dapat memicu pelebaran pembuluh darah atau iritasi jaringan.","perhatian":"Lapor petugas UKS atau tenaga kesehatan jika muncul reaksi kulit atau nyeri semakin kuat."},
+    {"id":"harm-running","type":"harm","letter":"R","title":"Running / Re-injury (Lanjut Aktivitas)","badge":"Dilarang • Fase Akut","arti":"Menghindari lari, melompat, atau langsung kembali beraktivitas berat/praktik sebelum kondisi aman.","cara":"Istirahatkan bagian yang cedera untuk mengurangi risiko memperparah robekan jaringan atau memicu cedera ulang.","perhatian":"Hentikan aktivitas dan rujuk ke UKS/fasilitas kesehatan jika tidak mampu menumpu atau gerak terbatas."},
+    {"id":"harm-massage","type":"harm","letter":"M","title":"Massage (Pijat / Urut)","badge":"Dilarang • Fase Akut","arti":"Menghindari langsung memijat atau mengurut bagian yang baru mengalami cedera ringan.","cara":"Jangan memijat cedera baru karena berisiko memperparah perdarahan mikro dan pembengkakan jaringan.","perhatian":"Segera periksakan ke UKS atau fasilitas kesehatan jika nyeri bertambah, bengkak hebat, atau muncul tanda bahaya."}
+  ],
+  "redFlags": [
+    {"id":"pain-worsening","text":"Nyeri terasa sangat hebat atau semakin memburuk."},
+    {"id":"swelling-spreading","text":"Bengkak, memar, atau perubahan warna kulit meluas dengan cepat."},
+    {"id":"deformity","text":"Bagian tubuh tampak berubah bentuk (deformitas) atau tidak mampu menumpu berat badan/digerakkan sama sekali."},
+    {"id":"numbness-circulation","text":"Muncul mati rasa, kesemutan berat, dingin berlebihan, atau perubahan warna pucat/kebiruan pada area sekitar cedera."},
+    {"id":"not-improving","text":"Kondisi tidak membaik atau justru makin mengganggu setelah pertolongan awal."}
+  ],
+  "questions": [
+    {"id":"q1","question":"Saat praktik di bengkel SMK, pergelangan kaki teman Anda terkilir (sprain) dan mulai membengkak. Tindakan kompres manakah yang paling tepat sesuai Metode RICE?","options":["Menempelkan es batu langsung ke kulit agar cepat dingin","Membungkus es batu/cold pack dengan kain bersih atau handuk tipis sebelum ditempelkan berkala","Mengoleskan balsem penghangat dan mengompres dengan air hangat"],"correctIndex":1,"explanation":"Pada langkah Ice (I), es batu atau cold pack harus dibungkus kain/handuk bersih agar tidak memicu iritasi atau kerusakan jaringan kulit."},
+    {"id":"q2","question":"Dalam Prinsip HARM, mengapa memijat atau mengurut (Massage) cedera ringan pada fase awal sangat dilarang?","options":["Karena membuat perban elastis menjadi longgar","Karena berisiko memperparah perdarahan mikro/kecil dan pembengkakan jaringan","Karena menurunkan aliran darah ke area cedera"],"correctIndex":1,"explanation":"Pijat atau urut dini pada fase akut dapat merusak pembuluh darah kapiler yang sedang cedera sehingga memperparah perdarahan mikro dan pembengkakan."},
+    {"id":"q3","question":"Manakah tanda bahaya (Red Flag) setelah pembalutan elastis yang menandakan balutan terlalu ketat atau perlunya segera ke UKS/Faskes?","options":["Ujung jari tampak pucat/kebiruan, muncul kesemutan, atau mati rasa","Bengkak berkurang setelah posisi kaki ditinggikan dengan bantal","Area kompres terasa sejuk di balik handuk tipis"],"correctIndex":0,"explanation":"Kesemutan, mati rasa, nyeri bertambah, atau ujung jari pucat/kebiruan menandakan gangguan sirkulasi/saraf yang harus segera ditangani."}
+  ],
+  "video": {
+    "title":"Panduan Lengkap Pertolongan Pertama Cedera Ringan SMK (Metode RICE & Prinsip HARM)",
+    "description":"Video edukasi terpadu ini memandu siswa SMK dan petugas UKS dalam mengenali cedera muskuloskeletal ringan (Sprain, Strain, Memar), mempraktikkan 4 langkah RICE, menghindari HARM, dan mengenali tanda bahaya.",
+    "type":"youtube","url":"","keypoints":["Mengenali Sprain, Strain, dan Memar ringan di bengkel atau olahraga.","Mempraktikkan Rest, Ice terbalut kain, Compression, dan Elevation.","Menghindari Heat, Alcohol, Re-injury, dan Massage serta mengenali Red Flags."],
+    "chapters":[
+      {"time":"00:00","title":"Mengenal Cedera Ringan di Bengkel & Lapangan SMK","caption":"Risiko Sprain, Strain, dan Memar pada praktik bengkel dan olahraga."},
+      {"time":"01:20","title":"Simulasi 4 Langkah Metode RICE","caption":"Hentikan aktivitas, dinginkan dengan kompres terbalut, balut dengan tekanan sedang, dan tinggikan area cedera."},
+      {"time":"03:05","title":"Larangan Fase Awal: Prinsip HARM","caption":"Hindari panas, alkohol, aktivitas yang memicu cedera ulang, dan pijat."},
+      {"time":"04:25","title":"Tanda Bahaya & Alur Rujukan ke UKS / Faskes","caption":"Kenali nyeri hebat, deformitas, mati rasa, dan perubahan warna kulit."}
+    ]
+  }
+}
