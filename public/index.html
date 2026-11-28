@@ -1062,15 +1062,33 @@
 
           <div id="quiz-container" class="space-y-6"></div>
 
-          <div id="quiz-summary" class="hidden mt-6 p-5 rounded-2xl bg-brand-600 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-brand-100">Hasil Evaluasi Mandiri</p>
-              <h3 id="quiz-score-text" class="text-lg sm:text-xl font-extrabold mt-0.5">Skor Anda: 3 / 3</h3>
-              <p id="quiz-feedback-text" class="text-xs sm:text-sm text-brand-100 mt-1"></p>
+          <div id="quiz-summary" class="hidden mt-6 p-5 rounded-2xl bg-brand-600 text-white">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-100">Hasil Evaluasi Mandiri</p>
+                <h3 id="quiz-score-text" class="text-lg sm:text-xl font-extrabold mt-0.5">Skor Anda: 3 / 3</h3>
+                <p id="quiz-feedback-text" class="text-xs sm:text-sm text-brand-100 mt-1"></p>
+              </div>
+              <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link px-4 py-2.5 rounded-xl bg-white text-brand-700 font-extrabold text-xs sm:text-sm shrink-0 hover:bg-brand-50 transition-colors">
+                Lanjut ke Video Edukatif &rarr;
+              </a>
             </div>
-            <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link px-4 py-2.5 rounded-xl bg-white text-brand-700 font-extrabold text-xs sm:text-sm shrink-0 hover:bg-brand-50 transition-colors">
-              Lanjut ke Video Edukatif &rarr;
-            </a>
+            <form id="quiz-submit-form" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-white/20 pt-5">
+              <div>
+                <label for="quiz-student-name" class="block text-xs font-bold text-brand-100 mb-1.5">Nama siswa <span aria-hidden="true">*</span></label>
+                <input id="quiz-student-name" name="studentName" type="text" maxlength="120" required autocomplete="name" class="w-full rounded-xl border border-white/25 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-white" placeholder="Masukkan nama lengkap" />
+              </div>
+              <div>
+                <label for="quiz-class-name" class="block text-xs font-bold text-brand-100 mb-1.5">Kelas (opsional)</label>
+                <input id="quiz-class-name" name="className" type="text" maxlength="120" autocomplete="organization-title" class="w-full rounded-xl border border-white/25 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-white" placeholder="Contoh: XI TKJ 1" />
+              </div>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                <button id="quiz-submit-btn" type="submit" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-extrabold transition-colors">
+                  Kirim Hasil ke Panel Admin
+                </button>
+                <p id="quiz-submit-status" class="text-xs sm:text-sm text-brand-100" role="status" aria-live="polite"></p>
+              </div>
+            </form>
           </div>
         </section>
 
@@ -1904,6 +1922,16 @@
 
       let userQuizAnswers = {};
 
+      function resetQuizSubmissionStatus() {
+        const status = document.getElementById('quiz-submit-status');
+        const submitButton = document.getElementById('quiz-submit-btn');
+        if (status) status.textContent = '';
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Kirim Hasil ke Panel Admin';
+        }
+      }
+
       function renderQuiz() {
         const container = document.getElementById('quiz-container');
         const summaryBox = document.getElementById('quiz-summary');
@@ -1959,6 +1987,7 @@
             const qid = btn.getAttribute('data-qid');
             const oidx = parseInt(btn.getAttribute('data-oidx'), 10);
             userQuizAnswers[qid] = oidx;
+            resetQuizSubmissionStatus();
             renderQuiz();
           });
         });
@@ -1984,9 +2013,56 @@
         if (resetBtn) {
           resetBtn.addEventListener('click', () => {
             userQuizAnswers = {};
+            document.getElementById('quiz-submit-form')?.reset();
+            resetQuizSubmissionStatus();
             renderQuiz();
           });
         }
+
+        const submitForm = document.getElementById('quiz-submit-form');
+        if (submitForm) {
+          submitForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const studentName = document.getElementById('quiz-student-name')?.value.trim() || '';
+            const className = document.getElementById('quiz-class-name')?.value.trim() || '';
+            const status = document.getElementById('quiz-submit-status');
+            const submitButton = document.getElementById('quiz-submit-btn');
+            if (Object.keys(userQuizAnswers).length !== QUIZ_QUESTIONS.length) {
+              if (status) status.textContent = 'Jawab semua pertanyaan sebelum mengirim hasil.';
+              return;
+            }
+            if (!studentName) {
+              document.getElementById('quiz-student-name')?.focus();
+              return;
+            }
+
+            if (submitButton) submitButton.disabled = true;
+            if (status) status.textContent = 'Menyimpan hasil kuis…';
+            try {
+              const csrfResponse = await fetch('/api/csrf', { credentials: 'same-origin' });
+              if (!csrfResponse.ok) throw new Error('Tidak dapat memulai sesi pengiriman. Muat ulang halaman dan coba lagi.');
+              const { csrfToken } = await csrfResponse.json();
+              const response = await fetch('/api/quiz/submit', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrfToken },
+                body: JSON.stringify({
+                  studentName,
+                  className,
+                  answers: QUIZ_QUESTIONS.map((question) => ({ id: question.id, selectedIndex: userQuizAnswers[question.id] }))
+                })
+              });
+              const result = await response.json();
+              if (!response.ok) throw new Error(result.error || 'Hasil kuis gagal disimpan.');
+              if (status) status.textContent = `${result.feedback} Hasil sudah tersinkron ke panel admin.`;
+              if (submitButton) submitButton.textContent = 'Hasil Berhasil Dikirim';
+            } catch (error) {
+              if (status) status.textContent = error.message || 'Terjadi kendala saat menyimpan hasil kuis.';
+              if (submitButton) submitButton.disabled = false;
+            }
+          });
+        }
+
         renderQuiz();
       }
 
