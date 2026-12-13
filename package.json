@@ -1,14 +1,15 @@
 {
-  "name": "rice-harm-care-backend",
+  "name": "edurice-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Media edukasi RICE·HARM dengan Express, SQLite, panel admin, dan riwayat kuis.",
+  "description": "Portal Riset Sarjana Keperawatan UMH: media edukasi RICE & HARM dengan Express, SQLite, panel admin, dan riwayat kuis.",
   "main": "server.js",
   "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
   "engines": { "node": "22.x" },
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "@libsql/client": "^0.15.15",
+    "@vercel/blob": "^2.9.0",
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
     "express-session": "^1.18.2",
