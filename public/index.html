@@ -127,7 +127,7 @@
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 truncate">
           <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-          <span class="font-semibold text-white">Portal Riset K3 &amp; UKS SMK</span>
+          <span class="font-semibold text-white">Portal Riset Sarjana Keperawatan UMH</span>
           <span class="hidden sm:inline text-slate-500">&bull;</span>
           <span class="hidden sm:inline text-slate-400 truncate">Pertolongan Pertama Cedera Muskuloskeletal Ringan</span>
         </div>
@@ -168,6 +168,9 @@
           </a>
           <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link nav-item px-4 py-2 rounded-xl text-sm font-semibold transition-all">
             Video Edukatif
+          </a>
+          <a href="/#profil-peneliti" data-route="/" data-target="profil-peneliti" class="nav-route-link nav-item px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+            Profil Peneliti
           </a>
         </nav>
 
@@ -210,6 +213,10 @@
       </a>
       <a href="/video-edukatif" data-route="/video-edukatif" class="nav-route-link mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold">
         <span>Video Edukatif</span>
+        <span class="text-xs opacity-60">&rarr;</span>
+      </a>
+      <a href="/#profil-peneliti" data-route="/" data-target="profil-peneliti" class="nav-route-link mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold">
+        <span>Profil Peneliti</span>
         <span class="text-xs opacity-60">&rarr;</span>
       </a>
     </div>
@@ -1523,7 +1530,7 @@
         }
 
         document.querySelectorAll('.nav-item').forEach((el) => {
-          const isMatch = el.getAttribute('data-route') === route;
+          const isMatch = el.getAttribute('data-route') === route && !el.hasAttribute('data-target');
           if (isMatch) {
             el.classList.add('bg-white', 'dark:bg-surface-elevatedDark', 'text-brand-600', 'dark:text-brand-400', 'shadow-sm');
             el.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
@@ -1534,7 +1541,7 @@
         });
 
         document.querySelectorAll('.mobile-nav-item').forEach((el) => {
-          const isMatch = el.getAttribute('data-route') === route;
+          const isMatch = el.getAttribute('data-route') === route && !el.hasAttribute('data-target');
           if (isMatch) {
             el.classList.add('bg-brand-50', 'dark:bg-brand-950/70', 'text-brand-600', 'dark:text-brand-400');
             el.classList.remove('text-slate-700', 'dark:text-slate-200');
