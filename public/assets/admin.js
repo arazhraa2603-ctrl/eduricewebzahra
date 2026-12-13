@@ -148,6 +148,22 @@
     form.addEventListener('submit', (e) => { e.preventDefault(); save('Data peneliti berhasil disimpan.'); });
   }
 
+  // Pustaka Blob menyembunyikan pesan dari server; minta ulang token agar alasan sebenarnya terbaca.
+  async function explainUploadError(err, slot, ext) {
+    const raw = err?.message || 'terjadi kesalahan';
+    if (!/client token/i.test(raw)) return `${raw}. Silakan coba lagi.`;
+    try {
+      const res = await fetch('/api/admin/blob-upload', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': token },
+        body: JSON.stringify({ type: 'blob.generate-client-token', payload: { pathname: `videos/${slot.id}-video.${ext}`, clientPayload: null, multipart: false } })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return `${data.error || `server menjawab ${res.status}`} (kode ${res.status}).`;
+    } catch { return 'tidak bisa terhubung ke server. Periksa koneksi internet Anda.'; }
+    return 'server sudah memberi izin tetapi upload ke penyimpanan ditolak. Muat ulang halaman dan coba lagi.';
+  }
+
   // ---------- Video ----------
   const savedVideo = (slot) => (state.videos || []).find((v) => v.id === slot.id) || null;
 
@@ -228,7 +244,7 @@
         } catch (err) {
           progress.hidden = true; labelBtn.classList.remove('disabled'); input.disabled = false; input.value = '';
           status.textContent = `Format MP4 · maksimal ${MAX_VIDEO_MB} MB · durasi sekitar 1 menit.`;
-          say(`Video gagal diunggah: ${err.message || 'terjadi kesalahan'}. Silakan coba lagi.`, true);
+          say(`Video gagal diunggah: ${await explainUploadError(err, slot, ext)}`, true);
         } finally { window.removeEventListener('beforeunload', warn); }
       });
 
