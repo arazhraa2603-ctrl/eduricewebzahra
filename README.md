@@ -1,4 +1,4 @@
-# RICE·HARM Care — Vercel + Turso
+# EduRICE — Vercel + Turso
 
 Aplikasi ini menggunakan **Express di Vercel Functions** dan **SQLite persisten di Turso Cloud** melalui libSQL. Jangan mengganti Turso dengan file SQLite lokal pada deployment Vercel: filesystem Function bersifat sementara. Berkas publik di `public/` disajikan sebagai static assets Vercel.
 

@@ -3,6 +3,17 @@
   const cls = 'rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5';
   let csrfToken = '';
   function setText(node, value) { if (node && value) node.textContent = value; }
+  // Nilai profil bawaan lama (placeholder seed) tidak boleh menimpa data final di index.html.
+  const LEGACY_PROFILE = new Set([
+    'peneliti@webpeneliti.web.id', 'ara@edurice.web.id',
+    'Pengembangan Media Edukasi Berbasis Web Pertolongan Pertama Cedera Muskuloskeletal Ringan Metode RICE & Prinsip HARM pada Siswa SMK',
+    'Program Studi Pendidikan Jasmani / Keperawatan / Kesehatan Masyarakat',
+    'Siswa SMK & Unit Kesehatan Sekolah (UKS)'
+  ]);
+  const profileValue = (value) => {
+    const text = typeof value === 'string' ? value.trim() : '';
+    return !text || /^\[.*\]$/.test(text) || LEGACY_PROFILE.has(text) ? '' : text;
+  };
   function renderMaterials(items, type, targetId) {
     const target = document.getElementById(targetId); if (!target) return;
     const records = items.filter((item) => item.type === type);
@@ -53,70 +64,6 @@
       return id ? `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` : '';
     } catch { return ''; }
   }
-  function renderVideo(video) {
-    if (!video) return;
-    const durationText = video.duration || '00:22';
-    setText(document.getElementById('active-video-title'), video.title);
-    setText(document.getElementById('active-video-description'), video.description);
-    setText(document.getElementById('active-video-duration-label'), `Durasi: ${durationText}`);
-    setText(document.getElementById('player-slide-title'), video.title);
-
-    const stage = document.getElementById('video-stage');
-    if (stage && video.url) {
-      if (stage.nextElementSibling) stage.nextElementSibling.hidden = true;
-      stage.classList.remove('p-5', 'sm:p-8');
-      if (video.type === 'upload' || video.url.startsWith('data:video/') || (video.type === 'mp4' && /^https:\/\//i.test(video.url))) {
-        stage.innerHTML = `<video controls playsinline preload="metadata" class="w-full h-full object-contain bg-black" src="${esc(video.url)}" aria-label="${esc(video.title)}"></video>`;
-      } else if (video.type === 'gdrive' || video.url.includes('drive.google.com')) {
-        const embed = googleDriveEmbedUrl(video.url);
-        if (embed) stage.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="${embed}" title="${esc(video.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-      } else {
-        const id = youtubeId(video.url);
-        if (id) stage.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${esc(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-      }
-    }
-
-    const keypoints = document.getElementById('active-video-keypoints');
-    if (keypoints) {
-      keypoints.innerHTML = (video.keypoints || []).map((point) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-medical-100 dark:bg-medical-950 text-medical-700 dark:text-medical-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span><span>${esc(point)}</span></li>`).join('');
-    }
-
-    const chaptersBox = document.getElementById('video-chapters');
-    const playerChaptersWrap = document.getElementById('player-chapters-list')?.parentElement;
-    const validChapters = Array.isArray(video.chapters) ? video.chapters.filter((ch) => ch && (ch.time || ch.title)) : [];
-    if (chaptersBox) {
-      if (validChapters.length) {
-        chaptersBox.hidden = false;
-        chaptersBox.innerHTML = validChapters.map((chapter) => `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"><p class="font-bold text-xs">${esc(chapter.time)} · ${esc(chapter.title)}</p><p class="text-xs text-slate-500 mt-1">${esc(chapter.caption)}</p></div>`).join('');
-      } else {
-        chaptersBox.hidden = true;
-      }
-    }
-    if (playerChaptersWrap && !validChapters.length) {
-      playerChaptersWrap.hidden = true;
-    }
-
-    const homeVideoCard = document.querySelector('#page-home [data-video-id]');
-    if (homeVideoCard) {
-      const homeSection = homeVideoCard.closest('section');
-      if (homeSection && video.sectionTitle) setText(homeSection.querySelector('h2'), video.sectionTitle);
-      const durBadge = homeVideoCard.querySelector('.font-mono.font-bold');
-      if (durBadge) durBadge.textContent = durationText;
-      const thumbBox = homeVideoCard.firstElementChild;
-      if (thumbBox && video.url) {
-        if (video.type === 'upload' || video.url.startsWith('data:video/') || video.type === 'mp4') {
-          const existingSvg = thumbBox.querySelector('svg');
-          if (existingSvg) existingSvg.outerHTML = `<video muted playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover opacity-85" src="${esc(video.url)}"></video>`;
-        } else {
-          const ytId = youtubeId(video.url);
-          const existingSvg = thumbBox.querySelector('svg');
-          if (ytId && existingSvg) existingSvg.outerHTML = `<img src="https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="${esc(video.title)}" class="absolute inset-0 w-full h-full object-cover opacity-85" />`;
-        }
-      }
-    }
-    document.querySelectorAll('#page-home [data-video-title]').forEach((el) => el.textContent = video.title);
-    document.querySelectorAll('#page-home [data-video-description]').forEach((el) => el.textContent = video.previewSummary || video.description);
-  }
   async function apply() {
     try {
       const [tokenResult, contentResponse] = await Promise.all([fetch('/api/csrf', { credentials: 'same-origin' }).then((r) => r.json()), fetch('/api/public/content', { credentials: 'same-origin' }).then((r) => r.json())]);
@@ -126,7 +73,7 @@
       renderMaterials(content.materials || [], 'harm', 'harm-material-cards');
       renderRedFlags(content.redFlags || []);
       renderQuiz(content.questions || []);
-      renderVideo(content.video || {});
+      // Video edukatif (2 video @ 1 menit) dikelola oleh VIDEO_CONFIG di index.html; data video lama dari API sengaja tidak dipakai.
       const profileSection = document.getElementById('profil-peneliti');
       if (profileSection) {
         const p = content.profile || {};
@@ -134,15 +81,16 @@
         if (avatarBox && p.photoUrl && (/^data:image\//i.test(p.photoUrl) || /^https:\/\//i.test(p.photoUrl))) {
           avatarBox.innerHTML = `<img src="${esc(p.photoUrl)}" alt="Foto ${esc(p.name || 'Peneliti')}" class="w-full h-full object-cover" />`;
         }
-        setText(profileSection.querySelector('[data-profile-name]'), p.name);
-        setText(profileSection.querySelector('[data-profile-id]'), `NIM / ID Peneliti: ${p.studentId || ''}`);
-        setText(profileSection.querySelector('[data-profile-email]'), p.email);
-        const emailButton = profileSection.querySelector('#copy-researcher-email'); if (emailButton && p.email) emailButton.dataset.email = p.email;
-        setText(profileSection.querySelector('[data-profile-title]'), `“${p.researchTitle || ''}”`);
-        setText(profileSection.querySelector('[data-profile-program]'), p.program);
-        setText(profileSection.querySelector('[data-profile-institution]'), p.institution);
-        setText(profileSection.querySelector('[data-profile-advisor]'), p.advisor);
-        setText(profileSection.querySelector('[data-profile-audience]'), p.audience);
+        const name = profileValue(p.name), studentId = profileValue(p.studentId), email = profileValue(p.email), title = profileValue(p.researchTitle);
+        setText(profileSection.querySelector('[data-profile-name]'), name);
+        setText(profileSection.querySelector('[data-profile-id]'), studentId && `NIM: ${studentId}`);
+        setText(profileSection.querySelector('[data-profile-email]'), email);
+        const emailButton = profileSection.querySelector('#copy-researcher-email'); if (emailButton && email) emailButton.dataset.email = email;
+        setText(profileSection.querySelector('[data-profile-title]'), title && `“${title}”`);
+        setText(profileSection.querySelector('[data-profile-program]'), profileValue(p.program));
+        setText(profileSection.querySelector('[data-profile-institution]'), profileValue(p.institution));
+        setText(profileSection.querySelector('[data-profile-advisor]'), profileValue(p.advisor));
+        setText(profileSection.querySelector('[data-profile-audience]'), profileValue(p.audience));
       }
     } catch (error) { console.error('Konten server belum dapat dimuat:', error); }
   }

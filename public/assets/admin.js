@@ -69,7 +69,7 @@
         </div>
       </div>`;
 
-    panel.innerHTML = card('Data profil penelitian', 'Data dan foto ini ditampilkan pada bagian Profil Peneliti di halaman utama.', `<form id="profile-form" class="form-grid">${photoBlock}${field('Nama lengkap', 'name', d.name)}${field('NIM / ID peneliti', 'studentId', d.studentId)}${field('Email', 'email', d.email, 'email')}${field('Program studi / fakultas', 'program', d.program)}${field('Universitas / institusi', 'institution', d.institution)}${field('Dosen pembimbing', 'advisor', d.advisor)}${field('Sasaran & lokasi uji coba', 'audience', d.audience)}${area('Judul penelitian', 'researchTitle', d.researchTitle, true, true)}<div class="field full">${actions()}</div></form>`);
+    panel.innerHTML = card('Data profil penelitian', 'Data dan foto ini ditampilkan pada bagian Profil Peneliti di halaman utama.', `<form id="profile-form" class="form-grid">${photoBlock}${field('Nama lengkap', 'name', d.name)}${field('NIM', 'studentId', d.studentId)}${field('Email', 'email', d.email, 'email')}${field('Program studi / fakultas', 'program', d.program)}${field('Universitas / institusi', 'institution', d.institution)}${field('Dosen pembimbing', 'advisor', d.advisor)}${field('Sasaran & lokasi uji coba', 'audience', d.audience)}${area('Judul penelitian', 'researchTitle', d.researchTitle, true, true)}<div class="field full">${actions()}</div></form>`);
 
     const form = document.getElementById('profile-form');
     const fileInput = document.getElementById('profile-photo-file');
