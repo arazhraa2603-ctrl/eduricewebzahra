@@ -77,7 +77,7 @@
       const profileSection = document.getElementById('profil-peneliti');
       if (profileSection) {
         const p = content.profile || {};
-        const avatarBox = profileSection.querySelector('.w-28.h-28');
+        const avatarBox = profileSection.querySelector('[data-profile-photo]');
         if (avatarBox && p.photoUrl && (/^data:image\//i.test(p.photoUrl) || /^https:\/\//i.test(p.photoUrl))) {
           avatarBox.innerHTML = `<img src="${esc(p.photoUrl)}" alt="Foto ${esc(p.name || 'Peneliti')}" class="w-full h-full object-cover" />`;
         }
