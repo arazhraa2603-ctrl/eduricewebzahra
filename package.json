@@ -9,6 +9,7 @@
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "@libsql/client": "^0.15.15",
+    "@vercel/blob": "^2.9.0",
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
     "express-session": "^1.18.2",

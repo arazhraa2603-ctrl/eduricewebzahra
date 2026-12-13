@@ -902,7 +902,7 @@
             Hindari empat tindakan berikut pada fase awal cedera ringan karena dapat memperparah aliran darah berlebih, perdarahan mikro, maupun cedera ulang.
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-7">
+          <div id="harm-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-7">
             <div class="rounded-2xl bg-danger-50/60 dark:bg-danger-950/30 border border-danger-200/90 dark:border-danger-800/70 p-6 flex flex-col justify-between">
               <div>
                 <div class="flex items-center gap-3 mb-3">
@@ -2203,6 +2203,68 @@
           });
         }
       }
+
+      // ---- Sinkronisasi dari panel admin (dipanggil oleh /assets/public-sync.js) ----
+      const escHtml = (v = '') => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function applyServerVideos(list) {
+        if (!Array.isArray(list)) return;
+        list.forEach((entry) => {
+          const cfg = VIDEO_CONFIG.find((v) => v.id === entry.id);
+          if (!cfg) return;
+          if (entry.url) cfg.src = entry.url;
+          if (entry.title) cfg.title = entry.title;
+          if (entry.description) cfg.description = entry.description;
+        });
+        VIDEO_CONFIG.forEach((cfg) => {
+          document.querySelectorAll(`#page-home [data-video-id="${cfg.id}"]`).forEach((card) => {
+            const t = card.querySelector('[data-video-title]'); if (t) t.textContent = cfg.title;
+            const d = card.querySelector('[data-video-description]'); if (d) d.textContent = cfg.description;
+          });
+        });
+        const el = document.getElementById('edurice-video');
+        const active = getVideoConfig(activeVideoId);
+        const changed = el && el.getAttribute('src') !== active.src;
+        if (changed || !el) selectVideo(activeVideoId, false);
+        else {
+          const set = (id, text) => { const n = document.getElementById(id); if (n) n.textContent = text; };
+          set('active-video-title', active.title); set('active-video-description', active.description);
+        }
+      }
+
+      function applyServerMaterials(items) {
+        if (!Array.isArray(items) || !items.length) return;
+        items.filter((m) => m.type === 'rice').forEach((m) => {
+          const target = RICE_DATA.find((r) => r.letter === m.letter);
+          if (!target) return;
+          ['title', 'badge', 'arti', 'cara', 'perhatian'].forEach((k) => { if (m[k]) target[k] = escHtml(m[k]); });
+        });
+        renderRiceSection();
+        const harm = items.filter((m) => m.type === 'harm');
+        const grid = document.getElementById('harm-cards-grid');
+        if (grid && harm.length) {
+          grid.innerHTML = harm.map((m) => `
+            <div class="rounded-2xl bg-danger-50/60 dark:bg-danger-950/30 border border-danger-200/90 dark:border-danger-800/70 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-11 h-11 rounded-xl bg-danger-600 text-white font-extrabold text-xl flex items-center justify-center">${escHtml(m.letter)}</span>
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-danger-600 dark:text-danger-400">${escHtml(m.badge || 'Dilarang Fase Awal')}</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${escHtml(m.title)}</h3>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mt-2">${escHtml(m.arti)}</p>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mt-2">${escHtml(m.cara)}</p>
+              </div>
+              ${m.perhatian ? `<div class="mt-4 pt-3 border-t border-danger-200/70 dark:border-danger-800/60 text-xs text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-950/40 p-3 rounded-xl"><strong>Kapan ke UKS/RS:</strong> ${escHtml(m.perhatian)}</div>` : ''}
+            </div>`).join('');
+        }
+      }
+
+      window.__riceHarmApplyContent = (content) => {
+        try { applyServerVideos(content.videos); applyServerMaterials(content.materials); }
+        catch (error) { console.error('Sinkronisasi konten gagal:', error); }
+      };
 
       document.addEventListener('DOMContentLoaded', () => {
         initTheme();

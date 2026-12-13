@@ -1,26 +1,71 @@
 (() => {
   const panel = document.getElementById('panel');
   const notice = document.getElementById('notice');
-  const tokenUrl = '/api/csrf';
   let token = '';
   let state = {};
-  let current = 'profile';
-  let editing = null;
-  const titles = { profile: 'Profil Peneliti', materials: 'Materi Metode RICE & Prinsip HARM', redFlags: 'Tanda Bahaya (Red Flags)', video: 'Video Edukatif Utama', questions: 'Bank Soal Kuis', scores: 'Riwayat Skor Siswa' };
+  let current = 'home';
+  let editing = null; // id item yang sedang diubah, atau 'new' untuk item baru
+  let dirty = false;
+
+  const VIDEO_SLOTS = [
+    { id: 'rice', number: 1, name: 'Metode RICE', subtitle: 'Langkah pertolongan pertama', fallback: '/videos/rice.mp4' },
+    { id: 'harm', number: 2, name: 'Prinsip HARM', subtitle: 'Hal yang dihindari pada fase awal', fallback: '/videos/harm.mp4' }
+  ];
+  const MAX_VIDEO_MB = 200;
+  const titles = {
+    home: 'Mulai di sini', profile: 'Foto & Profil Peneliti', video: 'Video Edukasi', materials: 'Materi RICE & HARM',
+    redFlags: 'Tanda Bahaya', questions: 'Soal Kuis', scores: 'Hasil Kuis Siswa'
+  };
+  const hints = {
+    home: 'Ringkasan isi website dan hal yang masih perlu dilengkapi.',
+    profile: 'Data ini tampil di bagian "Profil Peneliti" pada halaman utama.',
+    video: 'Ada dua video: RICE dan HARM. Pilih file dari komputer, lalu video otomatis tampil di website.',
+    materials: 'Ubah teks materi yang dibaca siswa. Klik "Ubah" pada materi yang ingin diperbaiki.',
+    redFlags: 'Daftar tanda bahaya yang perlu dirujuk ke UKS atau fasilitas kesehatan.',
+    questions: 'Soal pilihan ganda untuk siswa. Jawaban dinilai otomatis.',
+    scores: 'Nilai siswa yang sudah mengerjakan kuis.'
+  };
+
   const esc = (v = '') => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const say = (message, error = false) => { notice.textContent = message; notice.className = `notice${error ? ' error' : ' success'}`; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const say = (message, error = false) => {
+    notice.textContent = message;
+    notice.className = `notice${error ? ' error' : ' success'}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const clearNotice = () => { notice.textContent = ''; notice.className = 'notice'; };
+  const setBusy = (button, busy, label) => {
+    if (!button) return;
+    if (busy) { button.dataset.label = button.textContent; button.disabled = true; if (label) button.textContent = label; }
+    else { button.disabled = false; if (button.dataset.label) button.textContent = button.dataset.label; }
+  };
+
   async function request(url, options = {}) {
-    const response = await fetch(url, { credentials: 'same-origin', ...options, headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.method && options.method !== 'GET' ? { 'X-CSRF-Token': token } : {}), ...(options.headers || {}) } });
-    if (response.status === 401) { location.replace('/admin/login'); throw new Error('Sesi admin berakhir.'); }
+    let response;
+    try {
+      response = await fetch(url, {
+        credentials: 'same-origin', ...options,
+        headers: {
+          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(options.method && options.method !== 'GET' ? { 'X-CSRF-Token': token } : {}),
+          ...(options.headers || {})
+        }
+      });
+    } catch { throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.'); }
+    if (response.status === 401) { location.replace('/admin/login'); throw new Error('Sesi admin berakhir. Silakan masuk kembali.'); }
     const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'Permintaan gagal.');
+    if (!response.ok) throw new Error(data.error || 'Permintaan gagal. Silakan coba lagi.');
     return data;
   }
-  const field = (label, key, value, type = 'text', full = false, placeholder = '') => `<label class="field${full ? ' full' : ''}">${label}<input type="${type}" name="${key}" value="${esc(value)}" placeholder="${esc(placeholder)}" maxlength="${type === 'email' ? 180 : 1000}"></label>`;
-  const area = (label, key, value, full = true, short = false) => `<label class="field${full ? ' full' : ''}">${label}<textarea name="${key}" class="${short ? 'short' : ''}" maxlength="4000">${esc(value)}</textarea></label>`;
-  const actions = (submit = 'Simpan Perubahan') => `<div class="form-actions"><button class="button primary" type="submit">${submit}</button><button class="button outline" type="reset">Reset</button></div>`;
-  const card = (title, hint, body) => `<section class="card"><h2>${title}</h2><p class="hint">${hint}</p>${body}</section>`;
+  const load = async () => { state = await request('/api/admin/content'); };
 
+  const field = (label, key, value, { type = 'text', full = false, hint = '', placeholder = '', required = false } = {}) =>
+    `<label class="field${full ? ' full' : ''}">${label}${required ? ' <em>(wajib)</em>' : ''}<input type="${type}" name="${key}" value="${esc(value)}" placeholder="${esc(placeholder)}" maxlength="${type === 'email' ? 180 : 500}"${required ? ' required' : ''}>${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const area = (label, key, value, { hint = '', short = false, required = false, rows } = {}) =>
+    `<label class="field full">${label}${required ? ' <em>(wajib)</em>' : ''}<textarea name="${key}" class="${short ? 'short' : ''}" maxlength="4000"${rows ? ` rows="${rows}"` : ''}${required ? ' required' : ''}>${esc(value)}</textarea>${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const card = (title, hint, body, extra = '') => `<section class="card ${extra}"><h2>${title}</h2>${hint ? `<p class="hint">${hint}</p>` : ''}${body}</section>`;
+  const watchDirty = (form) => { form.addEventListener('input', () => { dirty = true; }); };
+
+  // ---------- Foto & profil ----------
   function compressImageFile(file, maxSize = 400, quality = 0.82) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -31,329 +76,321 @@
           const canvas = document.createElement('canvas');
           canvas.width = Math.max(1, Math.round(img.width * scale));
           canvas.height = Math.max(1, Math.round(img.height * scale));
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           resolve(canvas.toDataURL('image/jpeg', quality));
         };
-        img.onerror = () => reject(new Error('Gagal memproses file gambar.'));
+        img.onerror = () => reject(new Error('File ini bukan gambar yang bisa dibaca. Gunakan foto JPG, PNG, atau WebP.'));
         img.src = event.target.result;
       };
-      reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function readFileAsDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (event) => resolve(event.target.result);
-      reader.onerror = () => reject(new Error('Gagal membaca file video.'));
+      reader.onerror = () => reject(new Error('Gagal membaca file foto.'));
       reader.readAsDataURL(file);
     });
   }
 
   function renderProfile() {
     const d = state.profile || {};
-    const photoBlock = `
-      <div class="field full">
-        Foto profil peneliti (JPG / PNG / WebP)
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;">
-          <img id="profile-photo-preview" src="${esc(d.photoUrl || '')}" alt="Preview Foto Peneliti" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #0d9488;${d.photoUrl ? '' : 'display:none;'}" />
-          <div id="profile-photo-empty" style="width:76px;height:76px;border-radius:50%;background:#e2e8f0;color:#475569;display:${d.photoUrl ? 'none' : 'flex'};align-items:center;justify-content:center;font-weight:700;font-size:12px;text-align:center;">Belum ada foto</div>
-          <div style="flex:1;min-width:200px;">
-            <input type="file" id="profile-photo-file" accept="image/png,image/jpeg,image/webp" />
-            <input type="hidden" name="photoUrl" id="profile-photo-url" value="${esc(d.photoUrl || '')}" />
-            <p style="font-size:12px;color:#64748b;margin:6px 0 0;">Otomatis dikompres agar ringan &amp; tampil di halaman utama.</p>
-            <button type="button" id="remove-profile-photo" class="small-button danger" style="margin-top:8px;${d.photoUrl ? '' : 'display:none;'}">Hapus Foto</button>
+    const photo = `
+      <div class="field full photo-field">
+        <span>Foto peneliti</span>
+        <div class="photo-row">
+          <img id="profile-photo-preview" alt="Foto peneliti" src="${esc(d.photoUrl || '')}" class="avatar" style="${d.photoUrl ? '' : 'display:none'}">
+          <div id="profile-photo-empty" class="avatar empty" style="${d.photoUrl ? 'display:none' : ''}">Belum ada foto</div>
+          <div class="photo-actions">
+            <label class="button primary file-button">Pilih foto dari komputer<input type="file" id="profile-photo-file" accept="image/png,image/jpeg,image/webp" hidden></label>
+            <button type="button" id="remove-profile-photo" class="button outline" style="${d.photoUrl ? '' : 'display:none'}">Hapus foto</button>
+            <small>Foto langsung tersimpan dan tampil di website. Ukuran dikecilkan otomatis.</small>
           </div>
         </div>
+        <input type="hidden" name="photoUrl" id="profile-photo-url" value="${esc(d.photoUrl || '')}">
       </div>`;
-
-    panel.innerHTML = card('Data profil penelitian', 'Data dan foto ini ditampilkan pada bagian Profil Peneliti di halaman utama.', `<form id="profile-form" class="form-grid">${photoBlock}${field('Nama lengkap', 'name', d.name)}${field('NIM', 'studentId', d.studentId)}${field('Email', 'email', d.email, 'email')}${field('Program studi / fakultas', 'program', d.program)}${field('Universitas / institusi', 'institution', d.institution)}${field('Dosen pembimbing', 'advisor', d.advisor)}${field('Sasaran & lokasi uji coba', 'audience', d.audience)}${area('Judul penelitian', 'researchTitle', d.researchTitle, true, true)}<div class="field full">${actions()}</div></form>`);
-
+    panel.innerHTML = card('Data peneliti', '', `<form id="profile-form" class="form-grid two">${photo}
+      ${field('Nama lengkap', 'name', d.name, { required: true })}
+      ${field('NIM', 'studentId', d.studentId)}
+      ${field('Email', 'email', d.email, { type: 'email' })}
+      ${field('Program studi', 'program', d.program)}
+      ${field('Universitas', 'institution', d.institution)}
+      ${field('Lokasi penelitian', 'audience', d.audience, { hint: 'Contoh: nama sekolah tempat penelitian.' })}
+      ${field('Dosen pembimbing', 'advisor', d.advisor, { full: true, hint: 'Tulis semua nama pembimbing dalam satu kolom.' })}
+      ${area('Judul penelitian', 'researchTitle', d.researchTitle, { short: true })}
+      <div class="savebar full"><button class="button primary big" type="submit">Simpan perubahan</button><span class="muted-small">Perubahan langsung tampil di website setelah disimpan.</span></div>
+    </form>`);
     const form = document.getElementById('profile-form');
     const fileInput = document.getElementById('profile-photo-file');
-    const hiddenInput = document.getElementById('profile-photo-url');
-    const previewImg = document.getElementById('profile-photo-preview');
-    const emptyBox = document.getElementById('profile-photo-empty');
+    const hidden = document.getElementById('profile-photo-url');
+    const preview = document.getElementById('profile-photo-preview');
+    const empty = document.getElementById('profile-photo-empty');
     const removeBtn = document.getElementById('remove-profile-photo');
+    watchDirty(form);
 
-    const syncPhotoUI = (url) => {
-      hiddenInput.value = url || '';
-      if (url) {
-        previewImg.src = url;
-        previewImg.style.display = 'block';
-        emptyBox.style.display = 'none';
-        removeBtn.style.display = 'inline-block';
-      } else {
-        previewImg.src = '';
-        previewImg.style.display = 'none';
-        emptyBox.style.display = 'flex';
-        removeBtn.style.display = 'none';
-      }
+    const syncPhoto = (url) => {
+      hidden.value = url;
+      preview.src = url; preview.style.display = url ? '' : 'none';
+      empty.style.display = url ? 'none' : '';
+      removeBtn.style.display = url ? '' : 'none';
     };
-
+    const save = async (okMessage) => {
+      const button = form.querySelector('button[type=submit]');
+      setBusy(button, true, 'Menyimpan…');
+      try {
+        state.profile = await request('/api/admin/profile', { method: 'PUT', body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+        dirty = false; say(okMessage);
+      } catch (err) { say(err.message, true); } finally { setBusy(button, false); }
+    };
     fileInput.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const compressed = await compressImageFile(file, 400, 0.82);
-        syncPhotoUI(compressed);
-        say('Foto siap disimpan. Klik "Simpan Perubahan" untuk menerapkan ke website.');
-      } catch (err) {
-        say(err.message, true);
-      }
+      const file = e.target.files?.[0]; if (!file) return;
+      try { syncPhoto(await compressImageFile(file)); await save('Foto berhasil disimpan dan sudah tampil di website.'); }
+      catch (err) { say(err.message, true); }
+    });
+    removeBtn.addEventListener('click', async () => {
+      if (!confirm('Hapus foto peneliti dari website?')) return;
+      fileInput.value = ''; syncPhoto(''); await save('Foto dihapus.');
+    });
+    form.addEventListener('submit', (e) => { e.preventDefault(); save('Data peneliti berhasil disimpan.'); });
+  }
+
+  // ---------- Video ----------
+  const savedVideo = (slot) => (state.videos || []).find((v) => v.id === slot.id) || null;
+
+  function renderVideo() {
+    const uploadReady = Boolean(window.EduriceBlob && window.EduriceBlob.upload);
+    const cards = VIDEO_SLOTS.map((slot) => {
+      const saved = savedVideo(slot);
+      const src = saved?.url || slot.fallback;
+      return `<section class="card video-card" data-slot="${slot.id}">
+        <div class="video-head">
+          <div><p class="eyebrow">VIDEO ${slot.number} DARI 2</p><h2>${slot.name}</h2><p class="hint">${slot.subtitle}</p></div>
+          <span class="chip ${saved?.url ? 'ok' : 'warn'}">${saved?.url ? 'Video sudah diunggah' : 'Memakai video bawaan'}</span>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" src="${esc(src)}"></video>
+          <div class="video-missing" hidden>Belum ada video. Pilih file video di bawah ini.</div>
+        </div>
+        <div class="upload-box">
+          <label class="button primary big file-button${uploadReady ? '' : ' disabled'}">${saved?.url ? 'Ganti video' : 'Pilih video dari komputer'}<input type="file" accept="video/mp4,video/webm,video/quicktime" hidden ${uploadReady ? '' : 'disabled'}></label>
+          <div class="progress" hidden><div class="bar"></div></div>
+          <p class="upload-status muted-small">Format MP4 · maksimal ${MAX_VIDEO_MB} MB · durasi sekitar 1 menit.${uploadReady ? '' : ' Fitur unggah belum siap, muat ulang halaman.'}</p>
+        </div>
+        <details class="more"><summary>Ubah judul dan deskripsi (opsional)</summary>
+          <form class="video-text form-grid">
+            ${field('Judul video', 'title', saved?.title, { placeholder: slot.name })}
+            ${area('Deskripsi singkat', 'description', saved?.description, { short: true })}
+            <div class="form-actions"><button class="button primary" type="submit">Simpan teks</button></div>
+          </form>
+        </details>
+        ${saved?.url ? '<button type="button" class="link-danger" data-reset>Kembalikan ke video bawaan</button>' : ''}
+      </section>`;
+    }).join('');
+    panel.innerHTML = `<div class="tips"><strong>Tips unggah video</strong><ul>
+        <li>Gunakan file <b>.mp4</b>. Video dari HP atau CapCut biasanya sudah sesuai.</li>
+        <li>Jangan tutup halaman ini selama batang kemajuan masih berjalan.</li>
+        <li>Setelah selesai, video otomatis tampil di halaman <b>Video Edukatif</b> website.</li></ul></div><div class="video-grid">${cards}</div>`;
+
+    panel.querySelectorAll('.video-frame video').forEach((video) => {
+      video.addEventListener('error', () => { video.hidden = true; video.parentElement.querySelector('.video-missing').hidden = false; });
     });
 
-    removeBtn.addEventListener('click', () => {
-      fileInput.value = '';
-      syncPhotoUI('');
-    });
+    panel.querySelectorAll('.video-card').forEach((cardEl) => {
+      const slot = VIDEO_SLOTS.find((s) => s.id === cardEl.dataset.slot);
+      const input = cardEl.querySelector('input[type=file]');
+      const progress = cardEl.querySelector('.progress');
+      const bar = cardEl.querySelector('.bar');
+      const status = cardEl.querySelector('.upload-status');
+      const labelBtn = cardEl.querySelector('.file-button');
 
-    form.addEventListener('reset', () => setTimeout(() => renderProfile(), 0));
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      try {
-        state.profile = await request('/api/admin/profile', { method: 'PUT', body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))) });
-        say('Profil dan foto peneliti berhasil disimpan.');
-      } catch (err) {
-        say(err.message, true);
-      }
+      const saveSlot = async (data) => {
+        const saved = savedVideo(slot) || {};
+        const body = { title: saved.title || '', description: saved.description || '', url: saved.url || '', ...data };
+        const result = await request(`/api/admin/videos/${slot.id}`, { method: 'PUT', body: JSON.stringify(body) });
+        const list = (state.videos || []).filter((v) => v.id !== slot.id); list.push(result); state.videos = list;
+      };
+
+      input.addEventListener('change', async () => {
+        const file = input.files?.[0]; if (!file) return;
+        clearNotice();
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (!['mp4', 'webm', 'mov'].includes(ext) || !/^video\//.test(file.type || 'video/mp4')) { input.value = ''; return say('File harus berupa video MP4. Silakan pilih file lain.', true); }
+        if (file.size > MAX_VIDEO_MB * 1024 * 1024) { input.value = ''; return say(`Ukuran video ${(file.size / 1048576).toFixed(0)} MB, melebihi batas ${MAX_VIDEO_MB} MB. Kecilkan ukurannya terlebih dahulu.`, true); }
+        labelBtn.classList.add('disabled'); input.disabled = true;
+        progress.hidden = false; bar.style.width = '0%';
+        status.textContent = 'Mengunggah… jangan tutup halaman ini.';
+        const warn = (e) => { e.preventDefault(); e.returnValue = ''; };
+        window.addEventListener('beforeunload', warn);
+        try {
+          const blob = await window.EduriceBlob.upload(`videos/${slot.id}-video.${ext}`, file, {
+            access: 'public', handleUploadUrl: '/api/admin/blob-upload', headers: { 'X-CSRF-Token': token },
+            multipart: file.size > 8 * 1024 * 1024, contentType: file.type || 'video/mp4',
+            onUploadProgress: ({ percentage }) => { const p = Math.min(99, Math.round(percentage)); bar.style.width = `${p}%`; status.textContent = `Mengunggah… ${p}%`; }
+          });
+          bar.style.width = '100%'; status.textContent = 'Menyimpan…';
+          await saveSlot({ url: blob.url });
+          say(`Video ${slot.number} (${slot.name}) berhasil diunggah dan sudah tampil di website.`);
+          renderVideo();
+        } catch (err) {
+          progress.hidden = true; labelBtn.classList.remove('disabled'); input.disabled = false; input.value = '';
+          status.textContent = `Format MP4 · maksimal ${MAX_VIDEO_MB} MB · durasi sekitar 1 menit.`;
+          say(`Video gagal diunggah: ${err.message || 'terjadi kesalahan'}. Silakan coba lagi.`, true);
+        } finally { window.removeEventListener('beforeunload', warn); }
+      });
+
+      cardEl.querySelector('.video-text').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const button = e.currentTarget.querySelector('button'); setBusy(button, true, 'Menyimpan…');
+        try { const data = Object.fromEntries(new FormData(e.currentTarget)); await saveSlot({ title: data.title, description: data.description }); say('Judul dan deskripsi video berhasil disimpan.'); }
+        catch (err) { say(err.message, true); } finally { setBusy(button, false); }
+      });
+
+      cardEl.querySelector('[data-reset]')?.addEventListener('click', async () => {
+        if (!confirm(`Kembalikan Video ${slot.number} ke video bawaan? Video yang sudah diunggah tidak akan tampil lagi.`)) return;
+        try { await request(`/api/admin/videos/${slot.id}`, { method: 'DELETE' }); state.videos = (state.videos || []).filter((v) => v.id !== slot.id); say('Video dikembalikan ke bawaan.'); renderVideo(); }
+        catch (err) { say(err.message, true); }
+      });
     });
   }
+
+  // ---------- Materi, tanda bahaya, soal ----------
+  const COLLECTION = {
+    materials: { noun: 'materi', add: 'Tambah materi baru' },
+    redFlags: { noun: 'tanda bahaya', add: 'Tambah tanda bahaya' },
+    questions: { noun: 'soal', add: 'Tambah soal baru' }
+  };
 
   function itemForm(collection) {
-    const item = editing ? state[collection].find((v) => v.id === editing) : {};
-    const heading = collection === 'materials' ? (item ? 'Edit materi' : 'Tambah materi') : collection === 'redFlags' ? (item ? 'Edit tanda bahaya' : 'Tambah tanda bahaya') : (item ? 'Edit soal' : 'Tambah soal');
-    let contents = '';
-    if (collection === 'materials') contents = `<div class="form-grid"><label class="field">Bagian<select name="type"><option value="rice" ${item?.type !== 'harm' ? 'selected' : ''}>Metode RICE</option><option value="harm" ${item?.type === 'harm' ? 'selected' : ''}>Prinsip HARM</option></select></label>${field('Huruf', 'letter', item?.letter || '', 'text')}${field('Judul', 'title', item?.title || '', 'text', true)}${field('Label / badge', 'badge', item?.badge || '')}${area('Arti', 'arti', item?.arti || '', true, true)}${area('Cara / tindakan', 'cara', item?.cara || '')}${area('Perhatian / kondisi rujukan', 'perhatian', item?.perhatian || '')}</div>`;
-    if (collection === 'redFlags') contents = area('Isi tanda bahaya', 'text', item?.text || '');
-    if (collection === 'questions') contents = `<div class="form-grid">${area('Pertanyaan', 'question', item?.question || '')}${area('Pilihan jawaban (satu per baris)', 'optionsText', (item?.options || []).join('\n'))}<label class="field">Nomor jawaban benar<select name="correctIndex">${(item?.options || ['', '', '']).map((_, i) => `<option value="${i}" ${Number(item?.correctIndex ?? 0) === i ? 'selected' : ''}>Pilihan ${i + 1}</option>`).join('')}</select></label>${area('Penjelasan jawaban', 'explanation', item?.explanation || '')}</div>`;
-    return card(heading, 'Isi konten dengan bahasa yang jelas. Simpan untuk memperbarui halaman publik.', `<form id="item-form">${contents}${actions(item ? 'Simpan Edit' : 'Tambah')}</form>`);
+    const isNew = editing === 'new';
+    const item = isNew ? {} : (state[collection] || []).find((v) => v.id === editing) || {};
+    let body = '';
+    if (collection === 'materials') {
+      body = `<div class="form-grid two">
+        <label class="field">Termasuk bagian<select name="type"><option value="rice" ${item.type !== 'harm' ? 'selected' : ''}>Metode RICE (langkah yang dilakukan)</option><option value="harm" ${item.type === 'harm' ? 'selected' : ''}>Prinsip HARM (hal yang dihindari)</option></select></label>
+        ${field('Huruf', 'letter', item.letter, { hint: 'Satu huruf, contoh: R', placeholder: 'R' })}
+        ${field('Judul', 'title', item.title, { full: true, required: true, placeholder: 'Contoh: Rest (Istirahat)' })}
+        ${field('Label kecil di atas judul', 'badge', item.badge, { full: true, placeholder: 'Contoh: Langkah 1 • Proteksi Awal' })}
+        ${area('Arti / tujuan', 'arti', item.arti, { required: true, short: true })}
+        ${area('Cara melakukan', 'cara', item.cara, { required: true, short: true })}
+        ${area('Hal yang perlu diperhatikan', 'perhatian', item.perhatian, { short: true })}</div>`;
+    } else if (collection === 'redFlags') {
+      body = area('Isi tanda bahaya', 'text', item.text, { required: true, short: true, hint: 'Tulis satu kalimat yang jelas.' });
+    } else {
+      const opts = item.options && item.options.length ? item.options : ['', '', '', ''];
+      const rows = Array.from({ length: Math.max(4, opts.length) }, (_, i) => `<div class="option-row"><input type="radio" name="correct" value="${i}" ${Number(item.correctIndex ?? 0) === i ? 'checked' : ''} aria-label="Jawaban benar ${String.fromCharCode(65 + i)}"><span class="opt-letter">${String.fromCharCode(65 + i)}</span><input type="text" name="opt${i}" value="${esc(opts[i] || '')}" maxlength="500" placeholder="Pilihan jawaban ${String.fromCharCode(65 + i)}"></div>`).join('');
+      body = `${area('Pertanyaan', 'question', item.question, { required: true, short: true })}
+        <div class="field full"><span>Pilihan jawaban <small>(isi minimal 2, lalu <b>pilih bulatan</b> di samping jawaban yang benar)</small></span><div class="options">${rows}</div></div>
+        ${area('Penjelasan jawaban (opsional)', 'explanation', item.explanation, { short: true, hint: 'Ditampilkan setelah siswa menjawab.' })}`;
+    }
+    return card(isNew ? `Tambah ${COLLECTION[collection].noun}` : `Ubah ${COLLECTION[collection].noun}`, '',
+      `<form id="item-form" class="form-grid">${body}<div class="savebar"><button class="button primary big" type="submit">Simpan</button><button class="button outline big" type="button" id="cancel-edit">Batal</button></div></form>`, 'editing');
   }
+
   function listRows(collection) {
     const items = state[collection] || [];
-    if (!items.length) return '<div class="empty">Belum ada konten. Gunakan formulir di atas untuk menambahkannya.</div>';
-    return `<div class="list">${items.map((item) => {
+    if (!items.length) return `<div class="empty">Belum ada ${COLLECTION[collection].noun}. Klik tombol "${COLLECTION[collection].add}" di atas.</div>`;
+    const row = (item, index) => {
       const title = item.title || item.question || item.text;
-      const sub = collection === 'materials' ? `${item.type === 'harm' ? 'HARM' : 'RICE'} · ${item.badge || ''}` : collection === 'questions' ? `${item.options.length} pilihan jawaban` : 'Tampil pada checklist rujukan';
-      return `<article class="list-row"><div><div class="row-title">${esc(title)}</div><div class="row-sub">${esc(sub)}</div></div><div class="row-actions"><button class="small-button" data-edit="${esc(item.id)}">Edit</button><button class="small-button danger" data-delete="${esc(item.id)}">Hapus</button></div></article>`;
-    }).join('')}</div>`;
-  }
-  function renderCollection(collection) {
-    editing = editing && state[collection].some((item) => item.id === editing) ? editing : null;
-    panel.innerHTML = itemForm(collection) + card('Konten tersimpan', 'Gunakan Edit untuk mengubah konten atau Hapus untuk menghapusnya.', listRows(collection));
-    const form = document.getElementById('item-form');
-    if (collection === 'questions') {
-      const optionsInput = form.querySelector('[name="optionsText"]');
-      const correctSelect = form.querySelector('[name="correctIndex"]');
-      const syncAnswerOptions = () => {
-        const count = optionsInput.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).length;
-        const selected = Number(correctSelect.value) || 0;
-        correctSelect.innerHTML = Array.from({ length: Math.max(2, count) }, (_, index) => `<option value="${index}" ${selected === index ? 'selected' : ''}>Pilihan ${index + 1}</option>`).join('');
-      };
-      optionsInput.addEventListener('input', syncAnswerOptions);
-      syncAnswerOptions();
+      let sub = '';
+      if (collection === 'materials') sub = item.arti || '';
+      else if (collection === 'questions') sub = `${(item.options || []).length} pilihan jawaban`;
+      return `<article class="list-row"><span class="num">${index + 1}</span><div class="grow"><div class="row-title">${esc(title)}</div>${sub ? `<div class="row-sub">${esc(sub)}</div>` : ''}</div><div class="row-actions"><button class="button outline" data-edit="${esc(item.id)}">Ubah</button><button class="button danger" data-delete="${esc(item.id)}">Hapus</button></div></article>`;
+    };
+    if (collection === 'materials') {
+      const group = (type, label) => { const g = items.filter((i) => (i.type === 'harm') === (type === 'harm')); return g.length ? `<h3 class="group-title">${label}</h3><div class="list">${g.map(row).join('')}</div>` : ''; };
+      return group('rice', 'Metode RICE') + group('harm', 'Prinsip HARM');
     }
-    form.addEventListener('reset', () => { editing = null; setTimeout(() => renderCollection(collection), 0); });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const values = Object.fromEntries(new FormData(form));
-      if (collection === 'questions') { values.options = values.optionsText.split(/\r?\n/).map((v) => v.trim()).filter(Boolean); delete values.optionsText; values.correctIndex = Number(values.correctIndex); }
-      try {
-        const url = editing ? `/api/admin/${collection}/${encodeURIComponent(editing)}` : `/api/admin/${collection}`;
-        await request(url, { method: editing ? 'PUT' : 'POST', body: JSON.stringify(values) });
-        editing = null; await load(); render(); say('Konten berhasil disimpan.');
-      } catch (err) { say(err.message, true); }
-    });
-    panel.querySelectorAll('[data-edit]').forEach((button) => button.addEventListener('click', () => { editing = button.dataset.edit; renderCollection(collection); }));
-    panel.querySelectorAll('[data-delete]').forEach((button) => button.addEventListener('click', async () => {
-      try { await request(`/api/admin/${collection}/${encodeURIComponent(button.dataset.delete)}`, { method: 'DELETE' }); editing = null; await load(); render(); say('Konten berhasil dihapus.'); }
+    return `<div class="list">${items.map(row).join('')}</div>`;
+  }
+
+  function renderCollection(collection) {
+    const addBtn = editing ? '' : `<button class="button primary big" id="add-item">+ ${COLLECTION[collection].add}</button>`;
+    panel.innerHTML = (editing ? itemForm(collection) : addBtn) + (editing ? '' : card('Daftar tersimpan', '', listRows(collection)));
+    document.getElementById('add-item')?.addEventListener('click', () => { editing = 'new'; dirty = false; renderCollection(collection); window.scrollTo({ top: 0 }); });
+    const form = document.getElementById('item-form');
+    if (form) {
+      watchDirty(form);
+      document.getElementById('cancel-edit').addEventListener('click', () => { if (dirty && !confirm('Perubahan belum disimpan. Batalkan?')) return; editing = null; dirty = false; renderCollection(collection); });
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const values = Object.fromEntries(new FormData(form));
+        if (collection === 'questions') {
+          const options = []; let correct = Number(values.correct);
+          const map = {};
+          for (let i = 0; values[`opt${i}`] !== undefined; i++) { const t = String(values[`opt${i}`]).trim(); if (t) { map[i] = options.length; options.push(t); } }
+          if (options.length < 2) return say('Isi minimal dua pilihan jawaban.', true);
+          if (map[correct] === undefined) return say('Pilih bulatan di samping jawaban yang benar (pada pilihan yang sudah diisi).', true);
+          values.options = options; values.correctIndex = map[correct];
+          ['correct', ...Array.from({ length: 12 }, (_, i) => `opt${i}`)].forEach((k) => delete values[k]);
+        }
+        const button = form.querySelector('button[type=submit]'); setBusy(button, true, 'Menyimpan…');
+        try {
+          const url = editing === 'new' ? `/api/admin/${collection}` : `/api/admin/${collection}/${encodeURIComponent(editing)}`;
+          await request(url, { method: editing === 'new' ? 'POST' : 'PUT', body: JSON.stringify(values) });
+          editing = null; dirty = false; await load(); renderCollection(collection); say('Berhasil disimpan dan sudah tampil di website.');
+        } catch (err) { setBusy(button, false); say(err.message, true); }
+      });
+    }
+    panel.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => { editing = b.dataset.edit; dirty = false; renderCollection(collection); window.scrollTo({ top: 0 }); }));
+    panel.querySelectorAll('[data-delete]').forEach((b) => b.addEventListener('click', async () => {
+      const item = (state[collection] || []).find((v) => v.id === b.dataset.delete);
+      if (!confirm(`Hapus ${COLLECTION[collection].noun} ini?\n\n“${(item?.title || item?.question || item?.text || '').slice(0, 120)}”\n\nTindakan ini tidak bisa dibatalkan.`)) return;
+      try { await request(`/api/admin/${collection}/${encodeURIComponent(b.dataset.delete)}`, { method: 'DELETE' }); await load(); renderCollection(collection); say('Berhasil dihapus.'); }
       catch (err) { say(err.message, true); }
     }));
   }
 
-  function renderVideo() {
-    const v = state.video || {};
-    const initialType = v.type || (v.url?.startsWith('data:video/') ? 'upload' : 'youtube');
-    const isUploadedData = Boolean(v.url && v.url.startsWith('data:video/'));
-    const chapters = Array.from({ length: 4 }, (_, i) => v.chapters?.[i] || { time: '', title: '', caption: '' });
-
-    panel.innerHTML = card(
-      'Video Edukatif Utama (±22 Detik)',
-      'Unggah langsung file video .mp4 / .webm (maksimal 3,2 MB) atau tempel tautan YouTube / Google Drive / MP4.',
-      `<form id="video-form">
-        <div class="form-grid">
-          ${field('Judul section di halaman utama', 'sectionTitle', v.sectionTitle || 'Video Edukatif Simulasi Pertolongan Pertama', 'text', true)}
-          ${field('Judul video utama', 'title', v.title || '', 'text', true)}
-          ${field('Durasi video (MM:SS)', 'duration', v.duration || '00:22', 'text', false, '00:22')}
-          <label class="field">Sumber video
-            <select name="type" id="video-source-type">
-              <option value="upload" ${initialType === 'upload' ? 'selected' : ''}>Upload File Video (.mp4 / .webm — maks 3,2 MB)</option>
-              <option value="youtube" ${initialType === 'youtube' ? 'selected' : ''}>Link YouTube</option>
-              <option value="gdrive" ${initialType === 'gdrive' ? 'selected' : ''}>Link Google Drive</option>
-              <option value="mp4" ${initialType === 'mp4' ? 'selected' : ''}>Link Direct MP4 (HTTPS)</option>
-            </select>
-          </label>
-          ${area('Ringkasan singkat (tampil di preview beranda)', 'previewSummary', v.previewSummary || '', true, true)}
-          ${area('Deskripsi lengkap (tampil di halaman Video Edukatif)', 'description', v.description || '')}
-
-          <div id="video-upload-box" class="field full" style="${initialType === 'upload' ? '' : 'display:none;'}">
-            Pilih file video (.mp4 / .webm, maksimal 3,2 MB)
-            <div style="margin-top:8px;padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;">
-              <input type="file" id="video-file-input" accept="video/mp4,video/webm" />
-              <p style="font-size:12px;color:#64748b;margin:6px 0 0;">Tips: Untuk video 22 detik, ekspor resolusi 720p di CapCut atau kirim ke WhatsApp lalu unduh ulang agar ukuran file di bawah 3 MB.</p>
-              <div id="video-upload-preview-wrap" style="margin-top:12px;${isUploadedData ? '' : 'display:none;'}">
-                <video id="video-upload-preview" controls playsinline style="width:100%;max-height:260px;border-radius:10px;background:#0f172a;" src="${isUploadedData ? esc(v.url) : ''}"></video>
-                <button type="button" id="remove-uploaded-video" class="small-button danger" style="margin-top:8px;">Hapus File Video</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="video-link-box" class="field full" style="${initialType !== 'upload' ? '' : 'display:none;'}">
-            <label class="field full">URL video (YouTube / Google Drive / MP4 HTTPS)
-              <input type="url" id="video-link-input" value="${!isUploadedData ? esc(v.url || '') : ''}" placeholder="https://www.youtube.com/watch?v=... atau https://drive.google.com/file/d/.../view" maxlength="1000" />
-            </label>
-          </div>
-
-          <input type="hidden" name="url" id="video-final-url" value="${esc(v.url || '')}" />
-          ${area('Poin kunci pembelajaran (satu poin per baris)', 'keypointsText', (v.keypoints || []).join('\n'))}
-        </div>
-
-        <details style="margin-top:18px;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;">
-          <summary style="cursor:pointer;font-weight:700;font-size:14px;">Chapter Timestamps (Opsional — boleh dikosongkan untuk video singkat 22 detik)</summary>
-          <div class="chapter-grid" style="margin-top:12px;">
-            ${chapters.map((ch, i) => `<div class="chapter-card"><strong>Chapter ${i + 1}</strong><label class="field">Waktu (MM:SS)<input name="chapterTime${i}" value="${esc(ch.time)}" placeholder="00:05"></label><label class="field">Judul<input name="chapterTitle${i}" value="${esc(ch.title)}"></label><label class="field">Poin / caption<input name="chapterCaption${i}" value="${esc(ch.caption)}"></label></div>`).join('')}
-          </div>
-        </details>
-        ${actions()}
-      </form>`
-    );
-
-    const form = document.getElementById('video-form');
-    const typeSelect = document.getElementById('video-source-type');
-    const uploadBox = document.getElementById('video-upload-box');
-    const linkBox = document.getElementById('video-link-box');
-    const fileInput = document.getElementById('video-file-input');
-    const linkInput = document.getElementById('video-link-input');
-    const finalUrlInput = document.getElementById('video-final-url');
-    const previewWrap = document.getElementById('video-upload-preview-wrap');
-    const previewVideo = document.getElementById('video-upload-preview');
-    const removeVideoBtn = document.getElementById('remove-uploaded-video');
-    const durationInput = form.querySelector('[name="duration"]');
-
-    let uploadedDataUrl = isUploadedData ? v.url : '';
-
-    const syncSourceMode = () => {
-      const mode = typeSelect.value;
-      if (mode === 'upload') {
-        uploadBox.style.display = 'block';
-        linkBox.style.display = 'none';
-        finalUrlInput.value = uploadedDataUrl;
-      } else {
-        uploadBox.style.display = 'none';
-        linkBox.style.display = 'block';
-        finalUrlInput.value = linkInput.value.trim();
-      }
-    };
-
-    typeSelect.addEventListener('change', syncSourceMode);
-    linkInput.addEventListener('input', () => {
-      if (typeSelect.value !== 'upload') finalUrlInput.value = linkInput.value.trim();
-    });
-
-    fileInput.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const maxBytes = 3.2 * 1024 * 1024;
-      if (file.size > maxBytes) {
-        fileInput.value = '';
-        say(`Ukuran file ${(file.size / (1024 * 1024)).toFixed(2)} MB melebihi batas 3,2 MB. Silakan kompres video terlebih dahulu.`, true);
-        return;
-      }
-      try {
-        const dataUrl = await readFileAsDataUrl(file);
-        uploadedDataUrl = dataUrl;
-        finalUrlInput.value = dataUrl;
-        previewVideo.src = dataUrl;
-        previewWrap.style.display = 'block';
-        previewVideo.onloadedmetadata = () => {
-          if (Number.isFinite(previewVideo.duration) && previewVideo.duration > 0) {
-            const total = Math.round(previewVideo.duration);
-            const mm = String(Math.floor(total / 60)).padStart(2, '0');
-            const ss = String(total % 60).padStart(2, '0');
-            durationInput.value = `${mm}:${ss}`;
-          }
-        };
-        say('Video berhasil dimuat. Klik "Simpan Perubahan" untuk menyimpan ke website.');
-      } catch (err) {
-        say(err.message, true);
-      }
-    });
-
-    removeVideoBtn.addEventListener('click', () => {
-      fileInput.value = '';
-      uploadedDataUrl = '';
-      finalUrlInput.value = '';
-      previewVideo.src = '';
-      previewWrap.style.display = 'none';
-    });
-
-    form.addEventListener('reset', () => setTimeout(() => renderVideo(), 0));
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      syncSourceMode();
-      const values = Object.fromEntries(new FormData(e.currentTarget));
-      const filledChapters = chapters
-        .map((_, i) => ({ time: values[`chapterTime${i}`]?.trim() || '', title: values[`chapterTitle${i}`]?.trim() || '', caption: values[`chapterCaption${i}`]?.trim() || '' }))
-        .filter((ch) => ch.time || ch.title || ch.caption);
-
-      const data = {
-        sectionTitle: values.sectionTitle,
-        title: values.title,
-        previewSummary: values.previewSummary,
-        description: values.description,
-        duration: values.duration || '00:22',
-        type: values.type,
-        url: values.url,
-        keypoints: values.keypointsText.split(/\r?\n/).map((x) => x.trim()).filter(Boolean),
-        chapters: filledChapters
-      };
-
-      try {
-        state.video = await request('/api/admin/video', { method: 'PUT', body: JSON.stringify(data) });
-        say('Video edukatif berhasil disimpan dan langsung aktif di website.');
-      } catch (err) {
-        say(err.message, true);
-      }
-    });
-  }
-
+  // ---------- Hasil kuis ----------
   function renderScores() {
     const scores = state.scores || [];
-    const average = scores.length ? (scores.reduce((sum, score) => sum + score.score / Math.max(score.total, 1), 0) / scores.length * 100).toFixed(0) : 0;
-    const rows = scores.length ? `<div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Nama siswa</th><th>Kelas</th><th>Skor</th></tr></thead><tbody>${scores.map((row) => `<tr><td>${esc(new Date(`${row.createdAt.replace(' ', 'T')}Z`).toLocaleString('id-ID'))}</td><td>${esc(row.studentName)}</td><td>${esc(row.className || '—')}</td><td><b>${row.score} / ${row.total}</b></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Belum ada hasil kuis tersimpan.</div>';
-    panel.innerHTML = `<div class="scores-summary"><div class="stat"><b>${scores.length}</b><span>Catatan skor</span></div><div class="stat"><b>${average}%</b><span>Rata-rata nilai</span></div></div>${card('Hasil kuis siswa', 'Skor dihitung di server dari kunci jawaban yang tersimpan. Maksimal 500 entri terbaru ditampilkan.', `<div class="toolbar"><h2>Riwayat skor</h2><a class="button primary" href="/api/admin/scores.csv">Ekspor CSV</a></div>${rows}`)}`;
+    const average = scores.length ? (scores.reduce((sum, s) => sum + s.score / Math.max(s.total, 1), 0) / scores.length * 100).toFixed(0) : 0;
+    const rows = scores.length ? `<div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Nama siswa</th><th>Kelas</th><th>Skor</th></tr></thead><tbody>${scores.map((r) => `<tr><td>${esc(new Date(`${String(r.createdAt).replace(' ', 'T')}Z`).toLocaleString('id-ID'))}</td><td>${esc(r.studentName)}</td><td>${esc(r.className || '—')}</td><td><b>${r.score} / ${r.total}</b></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Belum ada siswa yang mengerjakan kuis.</div>';
+    panel.innerHTML = `<div class="scores-summary"><div class="stat"><b>${scores.length}</b><span>Siswa sudah mengerjakan</span></div><div class="stat"><b>${average}%</b><span>Rata-rata nilai</span></div></div>${card('Daftar nilai siswa', 'Menampilkan maksimal 500 hasil terbaru.', `<div class="toolbar"><a class="button primary" href="/api/admin/scores.csv">Unduh ke Excel (CSV)</a></div>${rows}`)}`;
   }
+
+  // ---------- Beranda panel ----------
+  function renderHome() {
+    const p = state.profile || {};
+    const profileOk = Boolean(p.name && p.studentId && p.photoUrl);
+    const uploaded = VIDEO_SLOTS.filter((s) => savedVideo(s)?.url).length;
+    const q = (state.questions || []).length, m = (state.materials || []).length, r = (state.redFlags || []).length;
+    const item = (ok, title, text, tab, btn) => `<article class="check-card ${ok ? 'done' : 'todo'}"><span class="status">${ok ? '✓' : '!'}</span><div class="grow"><h3>${title}</h3><p>${text}</p></div><button class="button ${ok ? 'outline' : 'primary'}" data-go="${tab}">${btn}</button></article>`;
+    panel.innerHTML = `<div class="welcome"><h2>Selamat datang 👋</h2><p>Dari sini Anda bisa mengubah isi website EduRICE. Pilih salah satu di bawah, atau gunakan menu di sebelah kiri. Setiap perubahan yang disimpan langsung tampil di website.</p><a class="button primary" href="/" target="_blank" rel="noreferrer">Lihat website</a></div>
+      <div class="check-grid">
+        ${item(profileOk, 'Foto & profil peneliti', profileOk ? 'Nama, NIM, dan foto sudah terisi.' : `Masih perlu dilengkapi: ${[!p.name && 'nama', !p.studentId && 'NIM', !p.photoUrl && 'foto'].filter(Boolean).join(', ')}.`, 'profile', profileOk ? 'Ubah' : 'Lengkapi')}
+        ${item(uploaded === 2, 'Video edukasi', `${uploaded} dari 2 video sudah diunggah.${uploaded < 2 ? ' Sisanya memakai video bawaan.' : ''}`, 'video', uploaded === 2 ? 'Ubah' : 'Unggah video')}
+        ${item(m > 0, 'Materi RICE & HARM', `${m} materi tersimpan.`, 'materials', 'Ubah materi')}
+        ${item(r > 0, 'Tanda bahaya', `${r} tanda bahaya tersimpan.`, 'redFlags', 'Ubah')}
+        ${item(q > 0, 'Soal kuis', `${q} soal tersimpan.`, 'questions', 'Ubah soal')}
+        ${item(true, 'Hasil kuis siswa', `${(state.scores || []).length} siswa sudah mengerjakan.`, 'scores', 'Lihat nilai')}
+      </div>`;
+    panel.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+  }
+
   function render() {
     document.getElementById('page-title').textContent = titles[current];
+    document.getElementById('page-hint').textContent = hints[current] || '';
     document.querySelectorAll('.tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.tab === current));
-    if (current === 'profile') renderProfile();
+    if (current === 'home') renderHome();
+    else if (current === 'profile') renderProfile();
     else if (current === 'video') renderVideo();
     else if (current === 'scores') renderScores();
     else renderCollection(current);
   }
-  async function load() { state = await request('/api/admin/content'); }
+  async function go(tab) {
+    if (dirty && !confirm('Ada perubahan yang belum disimpan. Tetap pindah halaman?')) return;
+    current = tab; editing = null; dirty = false; clearNotice();
+    try { if (tab !== 'video') await load(); } catch (err) { say(err.message, true); }
+    render(); window.scrollTo({ top: 0 });
+  }
+
   async function start() {
     try {
-      token = (await request(tokenUrl)).csrfToken;
+      token = (await request('/api/csrf')).csrfToken;
       const sessionData = await request('/api/session');
       if (!sessionData.authenticated) return location.replace('/admin/login');
       document.getElementById('admin-email').textContent = sessionData.email;
       await load(); render();
-    } catch (error) { if (!error.message.includes('Sesi admin')) say(error.message, true); }
+    } catch (error) { if (!/Sesi admin/.test(error.message)) say(error.message, true); }
   }
-  document.getElementById('tabs').addEventListener('click', (e) => { const tab = e.target.closest('[data-tab]'); if (tab) { current = tab.dataset.tab; editing = null; render(); } });
-  document.getElementById('logout').addEventListener('click', async () => { try { await request('/api/admin/logout', { method: 'POST', body: '{}' }); location.replace('/admin/login'); } catch (err) { say(err.message, true); } });
+  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  document.getElementById('tabs').addEventListener('click', (e) => { const tab = e.target.closest('[data-tab]'); if (tab) go(tab.dataset.tab); });
+  document.getElementById('logout').addEventListener('click', async () => {
+    try { await request('/api/admin/logout', { method: 'POST', body: '{}' }); location.replace('/admin/login'); } catch (err) { say(err.message, true); }
+  });
   start();
 })();

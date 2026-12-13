@@ -7,6 +7,7 @@ const session = require('express-session');
 const { createClient } = require('@libsql/client');
 const bcrypt = require('bcryptjs');
 const helmet = require('helmet');
+const { handleUpload } = require('@vercel/blob/client');
 
 async function main() {
 const app = express();
@@ -61,7 +62,7 @@ app.use(helmet({
       imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
       mediaSrc: ["'self'", 'data:', 'blob:', 'https:'],
       frameSrc: ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://drive.google.com'],
-      connectSrc: ["'self'"],
+      connectSrc: ["'self'", 'https://vercel.com', 'https://*.vercel-storage.com'],
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
       formAction: ["'self'"]
@@ -95,6 +96,9 @@ app.use(session({
 }));
 
 const collections = new Set(['materials', 'redFlags', 'questions']);
+// Dua video edukasi dengan id tetap. File video diunggah langsung ke Vercel Blob dari panel admin;
+// di database hanya disimpan URL-nya. Jika belum ada, situs memakai /videos/rice.mp4 dan /videos/harm.mp4.
+const videoSlots = new Set(['rice', 'harm']);
 const singletons = new Set(['profile', 'video']);
 const readCollection = async (name) => (await q('SELECT id, payload, position FROM content WHERE collection = ? ORDER BY position, id').all(name)).map((row) => ({ id: row.id, ...JSON.parse(row.payload) }));
 const readOne = async (name) => {
@@ -126,10 +130,11 @@ function makeId(value) {
   return slug || crypto.randomUUID();
 }
 async function publicContent() {
-  const [profile, materials, redFlags, questions, video] = await Promise.all([
-    readOne('profile'), readCollection('materials'), readCollection('redFlags'), readCollection('questions'), readOne('video')
+  const [profile, materials, redFlags, questions, video, videos] = await Promise.all([
+    readOne('profile'), readCollection('materials'), readCollection('redFlags'), readCollection('questions'), readOne('video'), readCollection('videos')
   ]);
   return {
+    videos,
     profile: profile || {},
     materials,
     redFlags,
@@ -180,6 +185,20 @@ function validateItem(collection, body) {
     return { question, options, correctIndex, explanation };
   }
   throw new Error('Jenis konten tidak didukung.');
+}
+function validateVideoSlot(body) {
+  const data = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
+  const title = cleanString(data.title, 300);
+  const description = cleanString(data.description, 3000);
+  const url = cleanString(data.url, 1000);
+  if (url) {
+    let parsed;
+    try { parsed = new URL(url); } catch { throw new Error('Alamat video tidak valid.'); }
+    if (parsed.protocol !== 'https:' || !/\.public\.blob\.vercel-storage\.com$/i.test(parsed.hostname)) {
+      throw new Error('Video harus diunggah melalui tombol "Pilih video" di panel admin.');
+    }
+  }
+  return { title, description, url };
 }
 function validateSingleton(kind, body) {
   const data = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
@@ -267,6 +286,39 @@ app.post('/api/admin/login', loginRateLimit, requireCsrf, async (req, res, next)
 app.post('/api/admin/logout', requireAdmin, requireCsrf, (req, res, next) => req.session.destroy((err) => err ? next(err) : res.clearCookie('riceharm.sid', { httpOnly: true, sameSite: 'lax', secure: isProduction }).json({ ok: true })));
 
 app.get('/api/admin/content', requireAdmin, async (req, res) => res.json({ ...await publicContent(), scores: await q('SELECT id, student_name AS studentName, class_name AS className, score, total, created_at AS createdAt FROM quiz_scores ORDER BY id DESC LIMIT 500').all() }));
+// Token upload video langsung dari browser ke Vercel Blob (menghindari batas 4,5 MB body Function).
+app.post('/api/admin/blob-upload', requireAdmin, requireCsrf, async (req, res) => {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({ error: 'Penyimpanan video (Vercel Blob) belum diaktifkan di Vercel.' });
+  try {
+    const result = await handleUpload({
+      body: req.body,
+      request: req,
+      onBeforeGenerateToken: async (pathname) => {
+        if (!/^videos\/(rice|harm)-[\w.-]+\.(mp4|webm|mov)$/i.test(pathname)) throw new Error('Nama file video tidak valid.');
+        return {
+          allowedContentTypes: ['video/mp4', 'video/webm', 'video/quicktime'],
+          maximumSizeInBytes: 200 * 1024 * 1024,
+          addRandomSuffix: true
+        };
+      }
+    });
+    res.json(result);
+  } catch (error) { res.status(400).json({ error: error.message }); }
+});
+app.put('/api/admin/videos/:slot', requireAdmin, requireCsrf, async (req, res) => {
+  const { slot } = req.params;
+  if (!videoSlots.has(slot)) return res.status(404).json({ error: 'Video tidak ditemukan.' });
+  try {
+    const data = validateVideoSlot(req.body);
+    await writeContent('videos', slot, data, slot === 'rice' ? 0 : 1);
+    res.json({ id: slot, ...data });
+  } catch (error) { res.status(400).json({ error: error.message }); }
+});
+app.delete('/api/admin/videos/:slot', requireAdmin, requireCsrf, async (req, res) => {
+  if (!videoSlots.has(req.params.slot)) return res.status(404).json({ error: 'Video tidak ditemukan.' });
+  await q('DELETE FROM content WHERE collection=? AND id=?').run('videos', req.params.slot);
+  res.json({ ok: true });
+});
 app.post('/api/admin/:collection', requireAdmin, requireCsrf, async (req, res) => {
   const { collection } = req.params;
   if (!collections.has(collection)) return res.status(404).json({ error: 'Koleksi tidak ditemukan.' });
